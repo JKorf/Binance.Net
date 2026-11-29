@@ -198,7 +198,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
                    pageRequest?.FromId != null ? null : TimeSpan.FromDays(7));
 
             return HttpResult.Ok(result, ExchangeHelpers.ApplyFilter(result.Data, x => x.CreateTime, request.StartTime, request.EndTime, direction)
-                .Where(x => x.Status == OrderStatus.Filled || x.Status == OrderStatus.Canceled || x.Status == OrderStatus.Expired)
+                .Where(x => x.Status == OrderStatus.Filled || x.Status == OrderStatus.Canceled || x.Status == OrderStatus.Expired || x.Status == OrderStatus.ExpiredInMatch)
                 .Select(x =>
                     new SharedFuturesOrder(
                         ExchangeSymbolCache.ParseSymbol(_topicId, _api.EnvironmentName, null, x.Symbol),
@@ -447,7 +447,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
 
         private SharedOrderStatus ParseOrderStatus(OrderStatus status)
         {
-            if (status == Enums.OrderStatus.Canceled || status == OrderStatus.Rejected || status == OrderStatus.Expired)
+            if (status == Enums.OrderStatus.Canceled || status == OrderStatus.Rejected || status == OrderStatus.Expired || status == OrderStatus.ExpiredInMatch)
                 return SharedOrderStatus.Canceled;
             if (status == Enums.OrderStatus.PendingNew
                 || status == Enums.OrderStatus.PendingCancel

@@ -73,7 +73,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
 
         private SharedOrderStatus ParseOrderStatus(OrderStatus status)
         {
-            if (status == Enums.OrderStatus.Canceled || status == OrderStatus.Rejected || status == OrderStatus.Expired)
+            if (status == Enums.OrderStatus.Canceled || status == OrderStatus.Rejected || status == OrderStatus.Expired || status == OrderStatus.ExpiredInMatch)
                 return SharedOrderStatus.Canceled;
             if (status == Enums.OrderStatus.PendingNew
                 || status == Enums.OrderStatus.PendingCancel
