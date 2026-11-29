@@ -97,7 +97,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
                 AveragePrice = order.Data.AveragePrice == 0 ? null : order.Data.AveragePrice,
                 OrderPrice = order.Data.Price == 0 ? null : order.Data.Price,
                 OrderQuantity = new SharedOrderQuantity(contractQuantity: order.Data.Quantity),
-                QuantityFilled = new SharedOrderQuantity(contractQuantity: order.Data.QuantityFilled, quoteAssetQuantity: order.Data.QuoteQuantityFilled),
+                QuantityFilled = new SharedOrderQuantity(order.Data.BaseQuantityFilled, order.Data.QuoteQuantityFilled, order.Data.QuantityFilled),
                 TimeInForce = ParseTimeInForce(order.Data.TimeInForce),
                 UpdateTime = order.Data.UpdateTime,
                 PositionSide = order.Data.PositionSide == PositionSide.Both ? null : order.Data.PositionSide == PositionSide.Long ? SharedPositionSide.Long : SharedPositionSide.Short,
@@ -140,7 +140,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
                 AveragePrice = x.AveragePrice == 0 ? null : x.AveragePrice,
                 OrderPrice = x.Price == 0 ? null : x.Price,
                 OrderQuantity = new SharedOrderQuantity(contractQuantity: x.Quantity),
-                QuantityFilled = new SharedOrderQuantity(contractQuantity: x.QuantityFilled, quoteAssetQuantity: x.QuoteQuantityFilled),
+                QuantityFilled = new SharedOrderQuantity(x.BaseQuantityFilled, x.QuoteQuantityFilled, x.QuantityFilled),
                 TimeInForce = ParseTimeInForce(x.TimeInForce),
                 UpdateTime = x.UpdateTime,
                 PositionSide = x.PositionSide == PositionSide.Both ? null : x.PositionSide == PositionSide.Long ? SharedPositionSide.Long : SharedPositionSide.Short,
@@ -213,7 +213,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
                         AveragePrice = x.AveragePrice == 0 ? null : x.AveragePrice,
                         OrderPrice = x.Price == 0 ? null : x.Price,
                         OrderQuantity = new SharedOrderQuantity(contractQuantity: x.Quantity),
-                        QuantityFilled = new SharedOrderQuantity(contractQuantity: x.QuantityFilled, quoteAssetQuantity: x.QuoteQuantityFilled),
+                        QuantityFilled = new SharedOrderQuantity(x.BaseQuantityFilled, x.QuoteQuantityFilled, x.QuantityFilled),
                         TimeInForce = ParseTimeInForce(x.TimeInForce),
                         UpdateTime = x.UpdateTime,
                         PositionSide = x.PositionSide == PositionSide.Both ? null : x.PositionSide == PositionSide.Long ? SharedPositionSide.Long : SharedPositionSide.Short,
@@ -252,7 +252,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
                 x.OrderId.ToString(),
                 x.Id.ToString(),
                 x.Buyer ? SharedOrderSide.Buy : SharedOrderSide.Sell,
-                new SharedOrderQuantity(contractQuantity: x.Quantity),
+                new SharedOrderQuantity(x.BaseQuantity, contractQuantity: x.Quantity),
                 x.Price,
                 x.Timestamp)
             {
@@ -321,7 +321,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
                             x.OrderId.ToString(),
                             x.Id.ToString(),
                             x.Buyer ? SharedOrderSide.Buy : SharedOrderSide.Sell,
-                            new SharedOrderQuantity(contractQuantity: x.Quantity),
+                            new SharedOrderQuantity(x.BaseQuantity, contractQuantity: x.Quantity),
                             x.Price,
                             x.Timestamp)
                         {
@@ -507,7 +507,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
                 AveragePrice = order.Data.AveragePrice == 0 ? null : order.Data.AveragePrice,
                 OrderPrice = order.Data.Price == 0 ? null : order.Data.Price,
                 OrderQuantity = new SharedOrderQuantity(contractQuantity: order.Data.Quantity),
-                QuantityFilled = new SharedOrderQuantity(null, order.Data.QuoteQuantityFilled, order.Data.QuantityFilled),
+                QuantityFilled = new SharedOrderQuantity(order.Data.BaseQuantityFilled, order.Data.QuoteQuantityFilled, order.Data.QuantityFilled),
                 TimeInForce = ParseTimeInForce(order.Data.TimeInForce),
                 UpdateTime = order.Data.UpdateTime,
                 PositionSide = order.Data.PositionSide == PositionSide.Both ? null : order.Data.PositionSide == PositionSide.Long ? SharedPositionSide.Long : SharedPositionSide.Short,
