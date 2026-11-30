@@ -31,9 +31,9 @@ namespace Binance.Net.Clients.CoinFuturesApi
                     ExchangeSymbolCache.ParseSymbol(_topicId, _api.EnvironmentName, null, update.Data.Symbol),
                     update.Data.Symbol,
                     update.Data.LastPrice, 
-                    update.Data.LowPrice,
                     update.Data.HighPrice,
-                    new SharedOrderQuantity(contractQuantity: update.Data.Volume, quoteAssetQuantity: update.Data.QuoteVolume),
+                    update.Data.LowPrice,
+                    new SharedOrderQuantity(update.Data.Volume, null, update.Data.QuoteVolume),
                     update.Data.PriceChangePercent)
             {
             })), ct: ct).ConfigureAwait(false);
@@ -69,9 +69,9 @@ namespace Binance.Net.Clients.CoinFuturesApi
                         ExchangeSymbolCache.ParseSymbol(_topicId, _api.EnvironmentName, null, x.Symbol),
                         x.Symbol,
                         x.LastPrice,
-                        x.LowPrice,
                         x.HighPrice, 
-                        new SharedOrderQuantity(contractQuantity: x.Volume, quoteAssetQuantity: x.QuoteVolume),
+                        x.LowPrice,
+                        new SharedOrderQuantity(x.Volume, null, x.QuoteVolume),
                         x.PriceChangePercent)
                     {
                     }).ToArray()));

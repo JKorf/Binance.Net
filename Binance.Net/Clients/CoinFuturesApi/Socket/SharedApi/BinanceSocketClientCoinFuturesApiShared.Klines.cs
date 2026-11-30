@@ -32,7 +32,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
                     update.Data.Data.HighPrice, 
                     update.Data.Data.LowPrice, 
                     update.Data.Data.OpenPrice,
-                    new SharedOrderQuantity(contractQuantity: update.Data.Data.Volume, quoteAssetQuantity: update.Data.Data.QuoteVolume)))), ct).ConfigureAwait(false);
+                    new SharedOrderQuantity(update.Data.Data.Volume, null, update.Data.Data.QuoteVolume)))), ct).ConfigureAwait(false);
             
             return result;
         }
