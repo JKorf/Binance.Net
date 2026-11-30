@@ -30,12 +30,12 @@ namespace Binance.Net.Clients.UsdFuturesApi
             if (validationError != null)
                 return HttpResult.Fail<SharedId>(Exchange, validationError);
 
-            var result = await _api.Trading.PlaceOrderAsync(
+            var result = await _api.Trading.PlaceConditionalOrderAsync(
                 request.Symbol!.GetSymbol(FormatSymbol),
                 request.PositionSide == SharedPositionSide.Long ? OrderSide.Sell : OrderSide.Buy,
-                request.TpSlSide == SharedTpSlSide.TakeProfit ? FuturesOrderType.TakeProfitMarket : FuturesOrderType.StopMarket,
+                request.TpSlSide == SharedTpSlSide.TakeProfit ? ConditionalOrderType.TakeProfitMarket : ConditionalOrderType.StopMarket,
                 null,
-                stopPrice: request.TriggerPrice,
+                triggerPrice: request.TriggerPrice,
                 closePosition: true,
                 positionSide: request.PositionMode == SharedPositionMode.OneWay ? null : request.PositionSide == SharedPositionSide.Long ? PositionSide.Long : PositionSide.Short,
                 ct: ct).ConfigureAwait(false);
@@ -71,8 +71,7 @@ namespace Binance.Net.Clients.UsdFuturesApi
             if (!long.TryParse(request.OrderId, out var orderId))
                 return HttpResult.Fail<bool>(Exchange, ArgumentError.Invalid(nameof(CancelTpSlRequest.OrderId), "Invalid order id"));
 
-            var result = await _api.Trading.CancelOrderAsync(
-                request.Symbol!.GetSymbol(FormatSymbol),
+            var result = await _api.Trading.CancelConditionalOrderAsync(
                 orderId,
                 ct: ct).ConfigureAwait(false);
             if (!result.Success)
