@@ -95,7 +95,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
                 AveragePrice = order.Data.AveragePrice == 0 ? null : order.Data.AveragePrice,
                 OrderPrice = order.Data.Price == 0 ? null : order.Data.Price,
                 OrderQuantity = new SharedOrderQuantity(contractQuantity: order.Data.Quantity),
-                QuantityFilled = new SharedOrderQuantity(null, order.Data.QuoteQuantityFilled, contractQuantity: order.Data.QuantityFilled),
+                QuantityFilled = new SharedOrderQuantity(order.Data.BaseQuantityFilled, order.Data.QuoteQuantityFilled, contractQuantity: order.Data.QuantityFilled),
                 TimeInForce = ParseTimeInForce(order.Data.TimeInForce),
                 UpdateTime = order.Data.UpdateTime,
                 PositionSide = order.Data.PositionSide == PositionSide.Both ? null : order.Data.PositionSide == PositionSide.Long ? SharedPositionSide.Long : SharedPositionSide.Short,
