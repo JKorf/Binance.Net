@@ -39,6 +39,8 @@ namespace Binance.Net.Clients.UsdFuturesApi
                 SubscribeKlineOptions,
                 SubscribeOrderBookOptions,
                 SubscribePositionOptions,
+                SubscribeFuturesTriggerOrderOptions,
+                SubscribeLeverageOptions,
                 PlaceFuturesOrderOptions,
                 CancelFuturesOrderOptions
                 );
