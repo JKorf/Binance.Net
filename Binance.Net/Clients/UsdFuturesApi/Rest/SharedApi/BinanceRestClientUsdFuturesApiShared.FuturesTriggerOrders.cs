@@ -33,15 +33,15 @@ namespace Binance.Net.Clients.UsdFuturesApi
 
             var (type, side) = GetTriggerOrderParameters(request.PriceDirection, request.OrderPrice, request.OrderDirection);
 
-            var result = await _api.Trading.PlaceOrderAsync(
+            var result = await _api.Trading.PlaceConditionalOrderAsync(
                 request.Symbol!.GetSymbol(FormatSymbol),
                 side,
                 type,
                 request.Quantity.QuantityInBaseAsset ?? request.Quantity.QuantityInContracts,
                 timeInForce: request.OrderPrice == null ? null : TimeInForce.GoodTillCanceled,
                 price: request.OrderPrice,
-                stopPrice: request.TriggerPrice,
-                newClientOrderId: request.ClientOrderId,
+                triggerPrice: request.TriggerPrice,
+                clientOrderId: request.ClientOrderId,
                 positionSide: request.PositionMode == SharedPositionMode.OneWay ? null : request.PositionSide == SharedPositionSide.Long ? PositionSide.Long : PositionSide.Short,
                 workingType: GetWorkingType(request),
                 reduceOnly: request.ReduceOnly,
@@ -85,8 +85,7 @@ namespace Binance.Net.Clients.UsdFuturesApi
             if (!long.TryParse(request.OrderId, out var id))
                 throw new ArgumentException($"Invalid order id");
 
-            var order = await _api.Trading.GetOrderAsync(
-                request.Symbol!.GetSymbol(FormatSymbol),
+            var order = await _api.Trading.GetConditionalOrderAsync(
                 id,
                 ct: ct).ConfigureAwait(false);
             if (!order.Success)
@@ -100,20 +99,20 @@ namespace Binance.Net.Clients.UsdFuturesApi
                 order.Data.Id.ToString(),
                 orderType,
                 orderDirection,
-                ParseTriggerStatus(order.Data),
-                order.Data.StopPrice ?? 0,
+                ParseTriggerStatus(order.Data.Status, order.Data.Quantity, order.Data.ActualQuantity),
+                order.Data.TriggerPrice ?? 0,
                 order.Data.PositionSide == PositionSide.Both ? null : order.Data.PositionSide == PositionSide.Long ? SharedPositionSide.Long : SharedPositionSide.Short,
                 order.Data.CreateTime
                 )
             {
-                AveragePrice = order.Data.AveragePrice == 0 ? null : order.Data.AveragePrice,
+                AveragePrice = order.Data.ActualPrice == 0 ? null : order.Data.ActualPrice,
                 OrderPrice = order.Data.Price == 0 ? null : order.Data.Price,
                 OrderQuantity = new SharedOrderQuantity(order.Data.Quantity, contractQuantity: order.Data.Quantity),
-                QuantityFilled = new SharedOrderQuantity(order.Data.QuantityFilled, order.Data.QuoteQuantityFilled, contractQuantity: order.Data.QuantityFilled),
+                QuantityFilled = order.Data.ActualQuantity == null ? null : new SharedOrderQuantity(order.Data.ActualQuantity, contractQuantity: order.Data.ActualQuantity),
                 TimeInForce = ParseTimeInForce(order.Data.TimeInForce),
                 UpdateTime = order.Data.UpdateTime,
                 PositionSide = order.Data.PositionSide == PositionSide.Both ? null : order.Data.PositionSide == PositionSide.Long ? SharedPositionSide.Long : SharedPositionSide.Short,
-                PlacedOrderId = order.Data.Id.ToString(),
+                PlacedOrderId = order.Data.ActualOrderId?.ToString(),
                 ClientOrderId = order.Data.ClientOrderId
             });
 
@@ -121,22 +120,24 @@ namespace Binance.Net.Clients.UsdFuturesApi
 
         #endregion
 
-        private SharedTriggerOrderStatus ParseTriggerStatus(BinanceUsdFuturesOrder data)
+        private SharedTriggerOrderStatus ParseTriggerStatus(AlgoOrderStatus status, decimal quantity, decimal? quantityFilled)
         {
-            if (data.Status == OrderStatus.Filled)
-                return SharedTriggerOrderStatus.Filled;
+            // Finished means the placed order is done, which can also be a cancel or expire of a limit order
+            if (status == AlgoOrderStatus.Finished)
+                return quantityFilled > 0 && quantityFilled >= quantity ? SharedTriggerOrderStatus.Filled : SharedTriggerOrderStatus.CanceledOrRejected;
 
-            if (data.Status == OrderStatus.Canceled
-                || data.Status == OrderStatus.Rejected
-                || data.Status == OrderStatus.Expired
-                || data.Status == OrderStatus.ExpiredInMatch)
+            if (status == AlgoOrderStatus.Triggered)
+                return SharedTriggerOrderStatus.Triggered;
+
+            if (status == AlgoOrderStatus.Canceled
+                || status == AlgoOrderStatus.Rejected
+                || status == AlgoOrderStatus.Expired)
             {
                 return SharedTriggerOrderStatus.CanceledOrRejected;
             }
 
-            if (data.Status == OrderStatus.New
-                || data.Status == OrderStatus.PartiallyFilled
-                || data.Status == OrderStatus.PendingCancel)
+            if (status == AlgoOrderStatus.New
+                || status == AlgoOrderStatus.Triggering)
             {
                 return SharedTriggerOrderStatus.Active;
             }
@@ -159,7 +160,7 @@ namespace Binance.Net.Clients.UsdFuturesApi
             if (!long.TryParse(request.OrderId, out var orderId))
                 return HttpResult.Fail<SharedId>(Exchange, ArgumentError.Invalid(nameof(CancelOrderRequest.OrderId), "Invalid order id"));
 
-            var order = await _api.Trading.CancelOrderAsync(request.Symbol!.GetSymbol(FormatSymbol), orderId, ct: ct).ConfigureAwait(false);
+            var order = await _api.Trading.CancelConditionalOrderAsync(orderId, ct: ct).ConfigureAwait(false);
             if (!order.Success)
                 return HttpResult.Fail<SharedId>(order);
 
@@ -169,24 +170,24 @@ namespace Binance.Net.Clients.UsdFuturesApi
 
         #endregion
 
-        private (FuturesOrderType, OrderSide) GetTriggerOrderParameters(SharedTriggerPriceDirection orderType, decimal? orderPrice, SharedTriggerOrderDirection direction)
+        private (ConditionalOrderType, OrderSide) GetTriggerOrderParameters(SharedTriggerPriceDirection orderType, decimal? orderPrice, SharedTriggerOrderDirection direction)
         {
             if (orderType == SharedTriggerPriceDirection.PriceBelow)
             {
                 if (direction == SharedTriggerOrderDirection.Enter)
                     // PriceBelow + Enter = TakeProfit Buy order
-                    return (orderPrice == null ? FuturesOrderType.TakeProfitMarket : FuturesOrderType.TakeProfit, OrderSide.Buy);
+                    return (orderPrice == null ? ConditionalOrderType.TakeProfitMarket : ConditionalOrderType.TakeProfit, OrderSide.Buy);
                 else
                     // PriceBelow + Exit = StopLoss Sell order
-                    return (orderPrice == null ? FuturesOrderType.StopMarket : FuturesOrderType.Stop, OrderSide.Sell);
+                    return (orderPrice == null ? ConditionalOrderType.StopMarket : ConditionalOrderType.Stop, OrderSide.Sell);
             }
 
             if (direction == SharedTriggerOrderDirection.Enter)
                 // PriceAbove + Enter = StopLoss Buy order
-                return (orderPrice == null ? FuturesOrderType.StopMarket : FuturesOrderType.Stop, OrderSide.Buy);
+                return (orderPrice == null ? ConditionalOrderType.StopMarket : ConditionalOrderType.Stop, OrderSide.Buy);
             else
                 // PriceAbove + Exit = TakeProfit Sell order
-                return (orderPrice == null ? FuturesOrderType.TakeProfitMarket : FuturesOrderType.TakeProfit, OrderSide.Sell);
+                return (orderPrice == null ? ConditionalOrderType.TakeProfitMarket : ConditionalOrderType.TakeProfit, OrderSide.Sell);
         }
 
         private (SharedOrderType, SharedTriggerOrderDirection) ParseTriggerDirections(FuturesOrderType orderType, OrderSide side)
