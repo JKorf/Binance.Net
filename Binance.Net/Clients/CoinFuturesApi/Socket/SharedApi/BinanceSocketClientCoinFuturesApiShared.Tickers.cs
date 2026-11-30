@@ -57,9 +57,9 @@ namespace Binance.Net.Clients.CoinFuturesApi
 
             var result = await _api.ExchangeData.SubscribeToAllTickerUpdatesAsync(update =>
             {
-                IEnumerable<IBinance24HPrice> data = update.Data;
+                IEnumerable<IBinance24HPrice> data = update.Data.Where(x => x.SymbolType != SymbolType.UsdMargin);
                 if (request.TradingMode != null)
-                    data = update.Data.Where(x => request.TradingMode == TradingMode.PerpetualInverse ? x.Symbol.EndsWith("_PERP") : !x.Symbol.Contains("_PERP"));
+                    data = data.Where(x => request.TradingMode == TradingMode.PerpetualInverse ? x.Symbol.EndsWith("_PERP") : !x.Symbol.Contains("_PERP"));
 
                 if (!data.Any())
                     return;
