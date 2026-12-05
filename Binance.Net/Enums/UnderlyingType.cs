@@ -53,6 +53,11 @@ namespace Binance.Net.Enums
         /// </summary>
         [Map("FX")]
         FxMarket,
+        /// <summary>
+        /// ["<c>TW_EQUITY</c>"] Taiwan Equity
+        /// </summary>
+        [Map("TW_EQUITY")]
+        TwEquity,
     }
 }
 

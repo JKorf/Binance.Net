@@ -54,6 +54,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
                     || symbol.UnderlyingType == UnderlyingType.KrEquity
                     || symbol.UnderlyingType == UnderlyingType.HkEquity
                     || symbol.UnderlyingType == UnderlyingType.CnEquity
+                    || symbol.UnderlyingType == UnderlyingType.TwEquity
                     || symbol.UnderlyingType == UnderlyingType.PreMarket)
                     {
                         return new SharedAssetInfo(symbol.BaseAsset, SharedAssetType.TradFi, SharedAssetSubType.Equity);
