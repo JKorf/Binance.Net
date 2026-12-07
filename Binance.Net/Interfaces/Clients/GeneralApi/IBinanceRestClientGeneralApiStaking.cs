@@ -13,7 +13,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Subscribes to ETH staking
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#subscribe-eth-staking-trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/products/staking/change-log#2023-12-22" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/eth-staking/eth/stake
         /// </para>
@@ -28,7 +28,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Redeems ETH staking
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#redeem-eth-trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/eth-staking#redeem-eth" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/eth-staking/eth/redeem
         /// </para>
@@ -43,7 +43,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets ETH staking history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-eth-staking-history-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/eth-staking#get-eth-staking-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/eth-staking/eth/history/stakingHistory
         /// </para>
@@ -61,7 +61,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets ETH redemption history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-eth-redemption-history-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/eth-staking#get-eth-redemption-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/eth-staking/eth/history/redemptionHistory
         /// </para>
@@ -79,7 +79,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets ETH rewards history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-eth-rewards-distribution-history-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/products/staking/change-log#2023-12-22" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/eth-staking/eth/history/rewardsHistory
         /// </para>
@@ -97,7 +97,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets ETH staking quotas
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-current-eth-staking-quota-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/eth-staking#get-current-eth-staking-quota" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/eth-staking/eth/quota
         /// </para>
@@ -111,7 +111,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets BETH rate history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-beth-rate-history-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/eth-staking#get-wbeth-rate-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/eth-staking/eth/history/rateHistory
         /// </para>
@@ -129,7 +129,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets ETH staking account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#eth-staking-account-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/products/staking/change-log#2023-12-22" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/eth-staking/account
         /// </para>
@@ -143,7 +143,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Wraps BETH
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#wrap-beth-trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/eth-staking#wrap-beth" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/eth-staking/wbeth/wrap
         /// </para>
@@ -158,7 +158,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets wrap history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-wbeth-wrap-history-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/eth-staking#get-wbeth-wrap-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/eth-staking/wbeth/history/wrapHistory
         /// </para>
@@ -176,7 +176,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets unwrap history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-wbeth-unwrap-history-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/eth-staking#get-wbeth-unwrap-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/eth-staking/wbeth/history/unwrapHistory
         /// </para>
@@ -194,7 +194,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets SOL staking account info
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/staking/sol-staking/account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/sol-staking#sol-staking-account" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sol-staking/account
         /// </para>
@@ -208,7 +208,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets SOL staking quotas
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/staking/sol-staking/account/Get-SOL-staking-quota-details" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/sol-staking#get-sol-staking-quota-details" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sol-staking/sol/quota
         /// </para>
@@ -222,7 +222,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Subscribes to SOL staking
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/staking/sol-staking/staking" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/sol-staking#subscribe-sol-staking" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/sol-staking/sol/stake
         /// </para>
@@ -237,7 +237,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Redeems SOL staking
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/staking/sol-staking/staking/Redeem-SOL" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/sol-staking#redeem-sol" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/sol-staking/sol/redeem
         /// </para>
@@ -252,7 +252,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Claim Boost APR Airdrop rewards
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/staking/sol-staking/staking/Claim-Boost-rewards" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/sol-staking#claim-boost-rewards" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/sol-staking/sol/claim
         /// </para>
@@ -266,7 +266,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets SOL staking history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/staking/sol-staking/history" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/sol-staking#get-sol-staking-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sol-staking/sol/history/stakingHistory
         /// </para>
@@ -284,7 +284,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets SOL redemption history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/staking/sol-staking/history/Get-SOL-redemption-history" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/sol-staking#get-sol-redemption-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sol-staking/sol/history/redemptionHistory
         /// </para>
@@ -302,7 +302,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets BNSOL rewards history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/staking/sol-staking/history/Get-BNSOL-rewards-history" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/sol-staking#get-bnsol-rewards-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sol-staking/sol/history/bnsolRewardsHistory
         /// </para>
@@ -320,7 +320,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets BNSOL rate history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/staking/sol-staking/history/Get-BNSOL-Rate-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/sol-staking#get-bnsol-rate-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sol-staking/sol/history/rateHistory
         /// </para>
@@ -338,7 +338,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets SOL boost reward history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/staking/sol-staking/history/Get-Boost-rewards-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/sol-staking#get-boost-rewards-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sol-staking/sol/history/boostRewardsHistory
         /// </para>
@@ -357,7 +357,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets SOL unclaimed rewards
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/staking/sol-staking/history/Get-Unclaimed-rewards" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-staking/api/rest-api/sol-staking#get-unclaimed-rewards" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sol-staking/sol/history/unclaimedRewards
         /// </para>

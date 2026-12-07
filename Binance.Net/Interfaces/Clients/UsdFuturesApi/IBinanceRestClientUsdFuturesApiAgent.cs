@@ -9,8 +9,8 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
     {
         /// <summary>
         /// Query Client If The New User.
-        /// <para><a href="https://binance-docs.github.io/apiAgent-API-EN/api_rebate_endpoints_futures_EN/" /></para>
-        /// <para><a href="https://binance-docs.github.io/apiAgent-API-CN/api_rebate_endpoints_futures_CN/" /></para>
+        /// <para><a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-oms/api/rest-api/futures#query-futures-client-new-user-status" /></para>
+        /// <para><a href="https://developers.binance.com/zh-CN/docs/catalog/vip-and-institutional-oms/api/rest-api/futures#query-futures-client-new-user-status" /></para>
         /// </summary>
         /// <param name="brokerId">["<c>brokerId</c>"] Api Broker Id</param>
         /// <param name="receiveWindow">The receive window for which this request is active. When the request takes longer than this to complete the server will reject the request</param>

@@ -13,7 +13,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get a list of simple earn flexible products
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-simple-earn-flexible-product-list-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-simple-earn-flexible-product-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/flexible/list
         /// </para>
@@ -30,7 +30,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get a list of simple earn locked products
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-simple-earn-locked-product-list-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-simple-earn-locked-product-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/locked/list
         /// </para>
@@ -47,7 +47,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Subscribes to a flexible product
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#subscribe-flexible-product-trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#subscribe-flexible-product" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/simple-earn/flexible/subscribe
         /// </para>
@@ -65,7 +65,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Subscribes to a locked product
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#subscribe-locked-product-trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#subscribe-locked-product" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/simple-earn/locked/subscribe
         /// </para>
@@ -84,7 +84,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Redeems a flexible product
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#redeem-flexible-product-trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#redeem-flexible-product" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/simple-earn/flexible/redeem
         /// </para>
@@ -102,7 +102,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Redeems a locked product
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#redeem-locked-product-trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#redeem-locked-product" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/simple-earn/locked/redeem
         /// </para>
@@ -117,7 +117,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets flexible product position info
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-flexible-product-position-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-flexible-product-position" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/flexible/position
         /// </para>
@@ -135,7 +135,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets locked product position info
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-locked-product-position-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-locked-product-position" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/locked/position
         /// </para>
@@ -154,7 +154,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets Simple Earn account info
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#simple-account-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#simple-account" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/account
         /// </para>
@@ -168,7 +168,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets Simple Earn flexible product subscription records
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-flexible-subscription-record-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-flexible-subscription-record" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/flexible/history/subscriptionRecord
         /// </para>
@@ -189,7 +189,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets Simple Earn locked product subscription records
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-locked-subscription-record-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-locked-subscription-record" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/locked/history/subscriptionRecord
         /// </para>
@@ -209,7 +209,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets Simple Earn flexible product redemption records
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-flexible-redemption-record-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-flexible-redemption-record" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/flexible/history/redemptionRecord
         /// </para>
@@ -230,7 +230,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets Simple Earn locked product redemption records
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-locked-redemption-record-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-locked-redemption-record" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/locked/history/redemptionRecord
         /// </para>
@@ -251,7 +251,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets Simple Earn flexible product reward records
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-flexible-rewards-history-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-flexible-rewards-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/flexible/history/rewardsRecord
         /// </para>
@@ -272,7 +272,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets Simple Earn locked product reward records
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-locked-rewards-history-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-locked-rewards-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/locked/history/rewardsRecord
         /// </para>
@@ -292,7 +292,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Sets flexible product auto-subscribe toggle
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#set-flexible-auto-subscribe-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#set-flexible-auto-subscribe" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/simple-earn/flexible/setAutoSubscribe
         /// </para>
@@ -308,7 +308,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Sets locked product auto-subscribe toggle
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#set-locked-auto-subscribe-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#set-locked-auto-subscribe" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/simple-earn/locked/setAutoSubscribe
         /// </para>
@@ -324,7 +324,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets flexible product personal quota left
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-flexible-personal-left-quota-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-flexible-personal-left-quota" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/flexible/personalLeftQuota
         /// </para>
@@ -339,7 +339,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets locked product personal quota left
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-locked-personal-left-quota-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-locked-personal-left-quota" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/locked/personalLeftQuota
         /// </para>
@@ -354,7 +354,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets flexible subscription preview
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-flexible-subscription-preview-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-flexible-subscription-preview" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/flexible/subscriptionPreview
         /// </para>
@@ -370,7 +370,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets locked subscription preview
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-locked-subscription-preview-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-locked-subscription-preview" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/locked/subscriptionPreview
         /// </para>
@@ -387,7 +387,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Sets locked redeem option
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#set-locked-product-redeem-option" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#set-locked-product-redeem-option" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/simple-earn/locked/setRedeemOption
         /// </para>
@@ -403,7 +403,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets rate history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-rate-history-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-rate-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/flexible/history/rateHistory
         /// </para>
@@ -423,7 +423,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets collateral records
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-rate-history-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-simple-earn/api/rest-api/flexible-locked#get-collateral-record" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/simple-earn/flexible/history/collateralRecord
         /// </para>

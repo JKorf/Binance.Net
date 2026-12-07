@@ -14,7 +14,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets a list of sub accounts associated with this master account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#query-sub-account-list-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/account-management#query-sub-account-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sub-account/list
         /// </para>
@@ -32,7 +32,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets the transfer history of a sub account (from the master account) 
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#query-sub-account-spot-asset-transfer-history-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#query-sub-account-spot-asset-transfer-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sub-account/sub/transfer/history
         /// </para>
@@ -52,7 +52,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Transfers an asset from/to a sub account. If <paramref name="fromEmail"/> or <paramref name="toEmail"/> is not sent, it is interpreted as from/to the master account. Transfer between futures accounts is not supported
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#sub-account-futures-asset-transfer-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#universal-transfer" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/sub-account/universalTransfer
         /// </para>
@@ -73,7 +73,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets list of balances for a sub account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#query-sub-account-assets-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#query-sub-account-assets" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v3/sub-account/assets
         /// </para>
@@ -88,7 +88,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets the deposit address for an asset to a sub account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-sub-account-deposit-address-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#get-sub-account-deposit-address" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/capital/deposit/subAddress
         /// </para>
@@ -105,7 +105,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets the deposit history for a sub account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-sub-account-deposit-history-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#get-sub-account-deposit-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/capital/deposit/subHisrec
         /// </para>
@@ -125,7 +125,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets sub-account status on margin/futures (for master account)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-sub-account-39-s-status-on-margin-futures-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/account-management#get-sub-accounts-status-on-margin-or-futures" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sub-account/status
         /// </para>
@@ -140,7 +140,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Enables margin for a sub account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#enable-margin-for-sub-account-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/products/sub-account/change-log#2025-06-03" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/sub-account/margin/enable
         /// </para>
@@ -155,7 +155,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets margin details for a sub account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-detail-on-sub-account-39-s-margin-account-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#get-detail-on-sub-accounts-margin-account" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sub-account/margin/account
         /// </para>
@@ -170,7 +170,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets margin summary for sub accounts
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-summary-of-sub-account-39-s-margin-account-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#get-summary-of-sub-accounts-margin-account" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sub-account/margin/accountSummary
         /// </para>
@@ -184,7 +184,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Enables futures for a sub account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#enable-futures-for-sub-account-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/account-management#enable-futures-for-sub-account" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/sub-account/futures/enable
         /// </para>
@@ -199,7 +199,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets futures details for a sub account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-detail-on-sub-account-39-s-futures-account-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#get-detail-on-sub-accounts-futures-account" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sub-account/futures/account
         /// </para>
@@ -214,7 +214,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets futures details for a sub account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-detail-on-sub-account-39-s-futures-account-v2-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#get-detail-on-sub-accounts-futures-account-v2" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v2/sub-account/futures/account
         /// </para>
@@ -230,7 +230,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets futures summary for sub accounts
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-summary-of-sub-account-39-s-futures-account-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#get-summary-of-sub-accounts-futures-account" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sub-account/futures/accountSummary
         /// </para>
@@ -244,7 +244,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets futures position risk for a sub account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-futures-position-risk-of-sub-account-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/account-management#get-futures-position-risk-of-sub-account" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sub-account/futures/positionRisk
         /// </para>
@@ -259,7 +259,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets futures position risk for a sub account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-futures-position-risk-of-sub-account-v2-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/account-management#get-futures-position-risk-of-sub-account-v2" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v2/sub-account/futures/positionRisk
         /// </para>
@@ -275,7 +275,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Transfers from or to a futures sub account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#futures-transfer-for-sub-account-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#futures-transfer-for-sub-account" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/sub-account/futures/transfer
         /// </para>
@@ -293,7 +293,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Transfers from or to a margin sub account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#margin-transfer-for-sub-account-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#margin-transfer-for-sub-account" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/sub-account/margin/transfer
         /// </para>
@@ -311,7 +311,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Transfers to another sub account of the same master
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#transfer-to-sub-account-of-same-master-for-sub-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#transfer-to-sub-account-of-same-master" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/sub-account/transfer/subToSub
         /// </para>
@@ -328,7 +328,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Transfers to master account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#transfer-to-master-for-sub-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#transfer-to-master" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/sub-account/transfer/subToMaster
         /// </para>
@@ -344,7 +344,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets the transfer history of a sub account (from the sub account)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#sub-account-transfer-history-for-sub-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#sub-account-transfer-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sub-account/transfer/subUserHistory
         /// </para>
@@ -363,7 +363,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets BTC-valued asset summary of sub-accounts
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#query-sub-account-spot-assets-summary-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#query-sub-account-spot-assets-summary" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sub-account/spotSummary
         /// </para>
@@ -380,7 +380,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Creates a virtual sub account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#create-a-virtual-sub-account-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/account-management#create-a-virtual-sub-account" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/sub-account/virtualSubAccount
         /// </para>
@@ -395,7 +395,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Enables or disables BLVT
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#enable-leverage-token-for-sub-account-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/products/sub-account/change-log#2025-06-03" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/sub-account/blvt/enable
         /// </para>
@@ -411,7 +411,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets a list of universal transfers
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#query-universal-transfer-history-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#query-universal-transfer-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sub-account/universalTransfer
         /// </para>
@@ -431,7 +431,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Update the ip restriction for a sub-account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#update-ip-restriction-for-sub-account-api-key-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/api-management#add-ip-restriction-for-sub-account-api-key" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v2/sub-account/subAccountApi/ipRestriction
         /// </para>
@@ -449,7 +449,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Remove the ip restriction for a sub-account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#delete-ip-list-for-a-sub-account-api-key-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/api-management#delete-ip-list-for-a-sub-account-api-key" /><br />
         /// Endpoint:<br />
         /// DELETE /sapi/v1/sub-account/subAccountApi/ipRestriction/ipList
         /// </para>
@@ -466,7 +466,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get the ip restriction for a sub-account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-ip-restriction-for-a-sub-account-api-key-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/api-management#get-ip-restriction-for-a-sub-account-api-key" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sub-account/subAccountApi/ipRestriction
         /// </para>
@@ -482,7 +482,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get internal asset transfers for a sub account (for master account)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#query-sub-account-futures-asset-transfer-history-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#query-sub-account-futures-asset-transfer-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/sub-account/futures/internalTransfer
         /// </para>
@@ -502,7 +502,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Transfer futures asset (for master account)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#sub-account-futures-asset-transfer-for-master-account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-sub-account/api/rest-api/asset-management#sub-account-futures-asset-transfer" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/sub-account/futures/internalTransfer
         /// </para>

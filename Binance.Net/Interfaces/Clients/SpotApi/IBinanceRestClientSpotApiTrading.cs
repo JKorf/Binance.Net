@@ -17,7 +17,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Places a new test order. Test orders are not actually being executed and just test the functionality.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#test-new-order-trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/trade#order-test" /><br />
         /// Endpoint:<br />
         /// POST /api/v3/order/test
         /// </para>
@@ -64,7 +64,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Places a new order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/trade#new-order" /><br />
         /// Endpoint:<br />
         /// POST /api/v3/order
         /// </para>
@@ -115,7 +115,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Cancels a pending order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#cancel-order-trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/trade#delete-order" /><br />
         /// Endpoint:<br />
         /// DELETE /api/v3/order
         /// </para>
@@ -134,7 +134,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Cancels all open orders on a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#cancel-all-open-orders-on-a-symbol-trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/trade#delete-open-orders" /><br />
         /// Endpoint:<br />
         /// DELETE /api/v3/openOrders
         /// </para>
@@ -149,7 +149,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Cancels an existing order and places a new order on the same symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#cancel-an-existing-order-and-send-a-new-order-trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/trade#order-cancel-replace" /><br />
         /// Endpoint:<br />
         /// POST /api/v3/order/cancelReplace
         /// </para>
@@ -202,7 +202,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Amends an existing open order (reduces quantity)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#order-amend-keep-priority-trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/trade#order-amend-keep-priority" /><br />
         /// Endpoint:<br />
         /// PUT /api/v3/order/amend/keepPriority
         /// </para>
@@ -228,7 +228,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Retrieves data for a specific order. Either orderId or origClientOrderId should be provided.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#query-order-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/account#get-order" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/order
         /// </para>
@@ -245,7 +245,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets a list of open orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#current-open-orders-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/account#get-open-orders" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/openOrders
         /// </para>
@@ -260,7 +260,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets all orders for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#all-orders-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/account#all-orders" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/allOrders
         /// </para>
@@ -279,7 +279,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Deprecated. Use <see cref="PlaceOcoOrderListAsync"/> instead.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#order-lists" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/trade#order-oco" /><br />
         /// Endpoint:<br />
         /// POST /api/v3/order/oco
         /// </para>
@@ -330,7 +330,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Places a new OCO order. An OCO has two legs called the above leg and below leg. One leg must be a LimitMaker order and the other leg must be a StopLoss or StopLossLimit order.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#order-lists" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/trade#order-list-oco" /><br />
         /// Endpoint:<br />
         /// POST /api/v3/orderList/oco
         /// </para>
@@ -395,7 +395,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Cancels a pending OCO order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#order-lists" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/trade#delete-order-list" /><br />
         /// Endpoint:<br />
         /// DELETE /api/v3/orderList
         /// </para>
@@ -413,7 +413,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Retrieves data for a specific OCO order. Either <paramref name="orderListId"/> or <paramref name="listClientOrderId"/> should be provided.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#order-lists" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/account#get-order-list" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/orderList
         /// </para>
@@ -429,7 +429,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Retrieves a list of OCO orders matching the parameters
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#order-lists" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/account#all-order-list" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/allOrderList
         /// </para>
@@ -447,7 +447,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Retrieves a list of open OCO orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#order-lists" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/account#open-order-list" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/openOrderList
         /// </para>
@@ -461,7 +461,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Places a new OTO (One Triggers Other) order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#order-lists" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/trade#order-list-oto" /><br />
         /// Endpoint:<br />
         /// POST /api/v3/orderList/oto
         /// </para>
@@ -523,7 +523,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Places a new OTOCO (One Triggers One Cancels The Other) order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#order-lists" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/trade#order-list-otoco" /><br />
         /// Endpoint:<br />
         /// POST /api/v3/orderList/otoco
         /// </para>
@@ -604,7 +604,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets user trades for provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/account-endpoints#account-trade-list-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/account#my-trades" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/myTrades
         /// </para>
@@ -624,7 +624,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Places a new margin account order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Margin-Account-New-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#margin-account-new-order" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/margin/order
         /// </para>
@@ -669,7 +669,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Cancels an active margin account order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Margin-Account-Cancel-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#margin-account-cancel-order" /><br />
         /// Endpoint:<br />
         /// DELETE /sapi/v1/margin/order
         /// </para>
@@ -688,7 +688,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Cancel all active orders for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Margin-Account-Cancel-All-Open-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#margin-account-cancel-all-open-orders-on-a-symbol" /><br />
         /// Endpoint:<br />
         /// DELETE /sapi/v1/margin/openOrders
         /// </para>
@@ -704,7 +704,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Retrieves data for a specific margin account order. Either orderId or origClientOrderId should be provided.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Query-Margin-Account-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#query-margin-accounts-order" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/order
         /// </para>
@@ -722,7 +722,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets a list of open margin account orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Query-Margin-Account-Open-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#query-margin-accounts-open-orders" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/openOrders
         /// </para>
@@ -738,7 +738,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets all margin account orders for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Query-Margin-Account-All-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#query-margin-accounts-all-orders" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/allOrders
         /// </para>
@@ -758,7 +758,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets all user margin account trades for provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Query-Margin-Account-Trade-List" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#query-margin-accounts-trade-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/myTrades
         /// </para>
@@ -780,7 +780,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Places a new margin OCO (One Cancels the Other) order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Margin-Account-New-OCO" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#margin-account-new-oco" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/margin/order/oco
         /// </para>
@@ -829,7 +829,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Cancels a pending margin OCO order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Margin-Account-Cancel-OCO" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#margin-account-cancel-oco" /><br />
         /// Endpoint:<br />
         /// DELETE /sapi/v1/margin/orderList
         /// </para>
@@ -848,7 +848,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Retrieves data for a specific margin OCO order. Either <paramref name="orderListId"/> or <paramref name="origClientOrderId"/> should be provided.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Query-Margin-Account-OCO" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#query-margin-accounts-oco" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/orderList
         /// </para>
@@ -866,7 +866,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Retrieves a list of margin OCO orders matching the parameters
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Query-Margin-Account-All-OCO" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#query-margin-accounts-all-oco" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/allOrderList
         /// </para>
@@ -886,7 +886,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Retrieves a list of open margin OCO orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Query-Margin-Account-Open-OCO" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#query-margin-accounts-open-oco" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/openOrderList
         /// </para>
@@ -902,7 +902,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets customer-to-customer trade history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/c2c/rest-api" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-c2-c/api/rest-api/~#get-c2-c-trade-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/c2c/orderMatch/listUserOrderHistory
         /// </para>
@@ -921,7 +921,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets pay trade history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/pay/rest-api" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-pay/api/rest-api/~#get-pay-trade-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/pay/transactions
         /// </para>
@@ -938,7 +938,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Requests a convert quote for converting a quote asset (sell) to a base asset (buy)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/convert/trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-convert/api/rest-api/trade#send-quote-request" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/convert/getQuote
         /// </para>
@@ -958,7 +958,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Accepts a previously requested quote
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/convert/trade/Accept-Quote" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-convert/api/rest-api/trade#accept-quote" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/convert/acceptQuote
         /// </para>
@@ -973,7 +973,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets convert order status
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/convert/trade/Order-Status" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-convert/api/rest-api/trade#order-status" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/convert/orderStatus
         /// </para>
@@ -989,7 +989,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets convert trade history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/convert/trade/Get-Convert-Trade-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-convert/api/rest-api/trade#get-convert-trade-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/convert/tradeFlow
         /// </para>
@@ -1006,7 +1006,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets prevented matches due to self-trade prevention
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/account-endpoints#query-prevented-matches-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/account#my-prevented-matches" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/myPreventedMatches
         /// </para>
@@ -1025,7 +1025,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Places a new spot time-weighted average price order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/algo/spot-algo/Time-Weighted-Average-Price-New-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-algo-trading/api/rest-api/spot-algo#time-weighted-average-price-spot-algo" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/algo/spot/newOrderTwap
         /// </para>
@@ -1053,7 +1053,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Cancels a spot algo order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/algo/spot-algo/Cancel-Algo-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-algo-trading/api/rest-api/spot-algo#cancel-algo-order-spot-algo" /><br />
         /// Endpoint:<br />
         /// DELETE /sapi/v1/algo/spot/order
         /// </para>
@@ -1068,7 +1068,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets all open spot algo orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/algo/spot-algo/Query-Current-Algo-Open-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-algo-trading/api/rest-api/spot-algo#query-current-algo-open-orders-spot-algo" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/algo/spot/openOrders
         /// </para>
@@ -1082,7 +1082,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets a list of closed algo orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/algo/spot-algo/Query-Historical-Algo-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-algo-trading/api/rest-api/spot-algo#query-historical-algo-orders-spot-algo" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/algo/spot/historicalOrders
         /// </para>
@@ -1102,7 +1102,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets algo sub-order overview
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/algo/spot-algo/Query-Sub-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-algo-trading/api/rest-api/spot-algo#query-sub-orders-spot-algo" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/algo/spot/subOrders
         /// </para>

@@ -14,7 +14,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets VIP loan borrow interest rates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/vip_loan/market-data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-vip-loan/api/rest-api/market-data#get-borrow-interest-rate" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/vip/request/interestRate
         /// </para>
@@ -29,7 +29,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets VIP loan interest rate history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/vip_loan/market-data/Get-VIP-Loan-Interest-Rate-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-vip-loan/api/rest-api/market-data#get-vip-loan-interest-rate-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/vip/interestRateHistory
         /// </para>
@@ -48,7 +48,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets loanable asset data
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/vip_loan/market-data/Get-Loanable-Assets-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-vip-loan/api/rest-api/market-data#get-loanable-assets-data" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/vip/loanable/data
         /// </para>
@@ -64,7 +64,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets collateral asset data
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/vip_loan/market-data/Get-Collateral-Asset-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-vip-loan/api/rest-api/market-data#get-collateral-asset-data" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/vip/collateral/data
         /// </para>
@@ -83,7 +83,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets VIP loan ongoing orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/vip_loan/user-information" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-vip-loan/api/rest-api/user-information#get-vip-loan-ongoing-orders" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/vip/ongoing/orders
         /// </para>
@@ -103,7 +103,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets VIP loan repayment history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/vip_loan/user-information/Get-VIP-Loan-Repayment-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-vip-loan/api/rest-api/user-information#get-vip-loan-repayment-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/vip/repay/history
         /// </para>
@@ -123,7 +123,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets VIP loan accrued interest
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/vip_loan/user-information/Get-VIP-Loan-Accrued-Interest" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-vip-loan/api/rest-api/user-information#get-vip-loan-accrued-interest" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/vip/accruedInterest
         /// </para>
@@ -143,7 +143,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets VIP loan collateral account information
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/vip_loan/user-information/Check-Locked-Value-of-VIP-Collateral-Account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-vip-loan/api/rest-api/user-information#check-vip-loan-collateral-account" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/vip/collateral/account
         /// </para>
@@ -159,7 +159,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets VIP loan application status
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/vip_loan/user-information/Query-Application-Status" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-vip-loan/api/rest-api/user-information#query-application-status" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/vip/request/data
         /// </para>
@@ -179,7 +179,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Renews a VIP loan
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/vip_loan/trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-vip-loan/api/rest-api/trade#vip-loan-renew" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/vip/renew
         /// </para>
@@ -195,7 +195,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Repays a VIP loan
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/vip_loan/trade/VIP-Loan-Repay" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-vip-loan/api/rest-api/trade#vip-loan-repay" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/vip/repay
         /// </para>
@@ -211,7 +211,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Borrows a VIP loan
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/vip_loan/trade/VIP-Loan-Borrow" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-vip-loan/api/rest-api/trade#vip-loan-borrow" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/vip/borrow
         /// </para>

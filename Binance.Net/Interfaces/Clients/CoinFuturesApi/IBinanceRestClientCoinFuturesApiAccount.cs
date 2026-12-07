@@ -13,7 +13,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets account position information
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/trade/rest-api/Position-Information" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#position-information" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/positionRisk
         /// </para>
@@ -30,7 +30,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets account information, including balances
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/account/rest-api/Account-Information" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#account-information" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/account
         /// </para>
@@ -44,7 +44,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets account balances
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/account/rest-api/Futures-Account-Balance" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#futures-account-balance" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/balance
         /// </para>
@@ -58,7 +58,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Changes user position mode (Hedge Mode or One-way Mode) for every symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/trade/rest-api/Change-Position-Mode" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#change-position-mode" /><br />
         /// Endpoint:<br />
         /// POST /dapi/v1/positionSide/dual
         /// </para>
@@ -73,7 +73,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets user position mode (Hedge Mode or One-way Mode) for every symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/account/rest-api/Get-Current-Position-Mode" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-current-position-mode" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/positionSide/dual
         /// </para>
@@ -87,7 +87,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Requests to change the initial leverage of the given symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/trade/rest-api/Change-Initial-Leverage" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#change-initial-leverage" /><br />
         /// Endpoint:<br />
         /// POST /dapi/v1/leverage
         /// </para>
@@ -103,7 +103,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Change the margin type for an open position
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/trade/rest-api/Change-Margin-Type" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#change-margin-type" /><br />
         /// Endpoint:<br />
         /// POST /dapi/v1/marginType
         /// </para>
@@ -119,7 +119,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Change the margin on an open position
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/trade/rest-api/Modify-Isolated-Position-Margin" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#modify-isolated-position-margin" /><br />
         /// Endpoint:<br />
         /// POST /dapi/v1/positionMargin
         /// </para>
@@ -137,7 +137,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Requests the margin change history for a specific symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/trade/rest-api/Get-Position-Margin-Change-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#get-position-margin-change-history" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/positionMargin/history
         /// </para>
@@ -156,7 +156,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets the income history for the futures account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/account/rest-api/Get-Income-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-income-history" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/income
         /// </para>
@@ -176,7 +176,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets Notional and Leverage Brackets.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/account/rest-api/Notional-Bracket-for-Pair" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#notional-bracket-for-symbol" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v2/leverageBracket
         /// </para>
@@ -191,7 +191,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets position ADL quantile estimations
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/trade/rest-api/Position-ADL-Quantile-Estimation" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#position-adl-quantile-estimation" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/adlQuantile
         /// </para>
@@ -207,7 +207,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets account commission rates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/account/rest-api/User-Commission-Rate" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#user-commission-rate" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/commissionRate
         /// </para>
@@ -222,7 +222,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Starts a user stream. The resulting listen key can be used to subscribe to the user stream using the socket client. The stream will close after 60 minutes unless <see cref="KeepAliveUserStreamAsync">KeepAliveUserStreamAsync</see> is called.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/user-data-streams/Start-User-Data-Stream" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/user-data-streams#start-user-data-stream" /><br />
         /// Endpoint:<br />
         /// POST /dapi/v1/listenKey
         /// </para>
@@ -235,7 +235,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Keeps the user stream alive. This should be called every 30 minutes to prevent the user stream from being stopped
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/user-data-streams/Keepalive-User-Data-Stream" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/user-data-streams#keepalive-user-data-stream" /><br />
         /// Endpoint:<br />
         /// PUT /dapi/v1/listenKey
         /// </para>
@@ -249,7 +249,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Stops the user stream; no updates will be sent anymore
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/user-data-streams/Close-User-Data-Stream" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/user-data-streams#close-user-data-stream" /><br />
         /// Endpoint:<br />
         /// DELETE /dapi/v1/listenKey
         /// </para>
@@ -263,7 +263,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets download id for downloading transaction history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Transaction-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-download-id-for-futures-transaction-history" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/income/asyn
         /// </para>
@@ -279,7 +279,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets the download link for transaction history by download id
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/account/rest-api/Get-Futures-Transaction-History-Download-Link-by-Id" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-futures-transaction-history-download-link-by-id" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/income/asyn/id
         /// </para>
@@ -294,7 +294,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets download id for downloading order history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Order-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-download-id-for-futures-order-history" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/order/asyn
         /// </para>
@@ -310,7 +310,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets the download link for order history by download id
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/account/rest-api/Get-Futures-Order-History-Download-Link-by-Id" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-futures-order-history-download-link-by-id" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/order/asyn/id
         /// </para>
@@ -325,7 +325,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets download id for downloading trade history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Trade-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-download-id-for-futures-trade-history" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/trade/asyn
         /// </para>
@@ -341,7 +341,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets the download link for trade history by download id
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/account/rest-api/Get-Futures-Trade-Download-Link-by-Id" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-futures-trade-download-link-by-id" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/trade/asyn/id
         /// </para>

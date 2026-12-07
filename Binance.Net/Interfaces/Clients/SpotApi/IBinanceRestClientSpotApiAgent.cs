@@ -11,7 +11,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Query Client If The New User.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apiAgent-API-EN/api_rebate_endpoints_spot_EN/" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-oms/api/rest-api/spot#query-client-if-the-new-user" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/apiReferral/ifNewUser
         /// </para>

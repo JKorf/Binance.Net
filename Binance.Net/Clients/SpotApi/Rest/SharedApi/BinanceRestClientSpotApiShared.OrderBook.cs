@@ -13,7 +13,7 @@ namespace Binance.Net.Clients.SpotApi
     {
         #region Get Order Book
 
-        public GetOrderBookOptions GetOrderBookOptions { get; } = new GetOrderBookOptions(_exchangeName, 1, 5000, false);
+        public GetOrderBookOptions GetOrderBookOptions { get; } = new GetOrderBookOptions(_exchangeName, 1, 7500, false);
         async Task<IExchangeCallResult<SharedOrderBook>> IGetOrderBook.GetOrderBookAsync(GetOrderBookRequest request, CancellationToken ct)
             => await GetOrderBookAsync(request, ct).ConfigureAwait(false);
 
@@ -25,7 +25,7 @@ namespace Binance.Net.Clients.SpotApi
 
             var result = await _api.ExchangeData.GetOrderBookAsync(
                 request.Symbol!.GetSymbol(FormatSymbol),
-                limit: request.Limit,
+                limit: request.Limit ?? 7500,
                 ct: ct).ConfigureAwait(false);
             if (!result.Success)
                 return HttpResult.Fail<SharedOrderBook>(result);

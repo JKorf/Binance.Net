@@ -16,7 +16,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets account information, including balances
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/account-endpoints" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/account#get-account" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/account
         /// </para>
@@ -31,7 +31,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets a daily spot account snapshot (balances)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/account/daily-account-snapshoot" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/account#daily-account-snapshot" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/accountSnapshot
         /// </para>
@@ -50,7 +50,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets a daily margin account snapshot (assets)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/account/daily-account-snapshoot" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/account#daily-account-snapshot" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/accountSnapshot
         /// </para>
@@ -69,7 +69,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets a daily futures account snapshot (assets and positions)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/account/daily-account-snapshoot" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/account#daily-account-snapshot" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/accountSnapshot
         /// </para>
@@ -88,7 +88,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the status of the account associated with the api key/secret
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/account/account-status" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/account#account-status" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/account/status
         /// </para>
@@ -102,7 +102,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets funding wallet assets
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/asset/funding-wallet" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/asset#funding-wallet" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/asset/get-funding-asset
         /// </para>
@@ -118,7 +118,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets permission info for the current API key
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/account/api-key-permission" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/account#get-api-key-permission" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/account/apiRestrictions
         /// </para>
@@ -132,7 +132,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets information of assets for a user
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/capital" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/capital#all-coins-information" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/capital/config/getall
         /// </para>
@@ -146,7 +146,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Retrieves balance info
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/asset/user-assets" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/asset#user-asset" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v3/asset/getUserAsset
         /// </para>
@@ -162,7 +162,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets balances of the different user wallets
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/asset/query-user-wallet-balance" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/asset#query-user-wallet-balance" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/asset/wallet/balance
         /// </para>
@@ -177,7 +177,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets asset dividend records
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/asset/assets-divided-record" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/asset#asset-dividend-record" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/asset/assetDividend
         /// </para>
@@ -196,7 +196,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// You need to enable "trade" option for the api key which requests this endpoint.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/account/disable-fast-withdraw-switch" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/account#disable-fast-withdraw-switch" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/account/disableFastWithdrawSwitch
         /// </para>
@@ -214,7 +214,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// There is no on-chain transaction, no transaction ID and no withdrawal fee.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/account/enable-fast-withdraw-switch" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/account#enable-fast-withdraw-switch" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/account/enableFastWithdrawSwitch
         /// </para>
@@ -228,7 +228,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the history of dust conversions
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/asset/dust-log" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/asset#dustlog" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/asset/dribblet
         /// </para>
@@ -245,7 +245,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets assets that can be converted to BNB
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/asset/assets-can-convert-bnb" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/asset#get-assets-that-can-be-converted-into-bnb" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/asset/dust-btc
         /// </para>
@@ -260,7 +260,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Converts dust (small amounts of) assets to BNB 
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/asset/dust-transfer" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/asset#dust-transfer" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/asset/dust
         /// </para>
@@ -276,7 +276,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the status of the BNB burn switch for spot trading and margin interest
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/account/Get-BNB-Burn-Status" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#get-bnb-burn-status" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/bnbBurn
         /// </para>
@@ -290,7 +290,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Sets the status of the BNB burn switch for spot trading and margin interest
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/asset/Toggle-BNB-Burn-On-Spot-Trade-And-Margin-Interest" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/asset#toggle-bnb-burn-on-spot-trade-and-margin-interest" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/bnbBurn
         /// </para>
@@ -306,7 +306,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Transfers between accounts
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/asset/user-universal-transfer" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/asset#user-universal-transfer" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/asset/transfer
         /// </para>
@@ -325,7 +325,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets transfer history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/asset/query-user-universal-transfer" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/asset#query-user-universal-transfer-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/asset/transfer
         /// </para>
@@ -344,7 +344,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets fiat payment history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/fiat/rest-api/Get-Fiat-Payments-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-fiat/api/rest-api/~#get-fiat-payments-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/fiat/payments
         /// </para>
@@ -363,7 +363,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets fiat deposit and withdrawal history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/fiat/rest-api" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-fiat/api/rest-api/~#get-fiat-deposit-withdraw-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/fiat/orders
         /// </para>
@@ -382,7 +382,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Withdraw assets from Binance to an address
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/capital/withdraw" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/capital#withdraw" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/capital/withdraw/apply
         /// </para>
@@ -405,7 +405,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the withdrawal history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/capital/withdraw-history" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/capital#withdraw-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/capital/withdraw/history
         /// </para>
@@ -427,7 +427,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets withdrawal addresses
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/capital/fetch-withdraw-address" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/capital#fetch-withdraw-address-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/capital/withdraw/address/list
         /// </para>
@@ -441,7 +441,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the deposit history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/capital/deposite-history" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/capital#deposit-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/capital/deposit/hisrec
         /// </para>
@@ -462,7 +462,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the deposit address for an asset
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/capital/deposite-address" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/capital#deposit-address" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/capital/deposit/address
         /// </para>
@@ -478,7 +478,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets all deposit addresses for an asset
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/capital/fetch-deposit-address-list-with-network" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/capital#fetch-deposit-address-list-with-network" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/capital/deposit/address/list
         /// </para>
@@ -494,7 +494,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets personal margin level information for your account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/account/Get-Summary-Of-Margin-Account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#get-summary-of-margin-account" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/tradeCoeff
         /// </para>
@@ -508,7 +508,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Borrows an asset by submitting a margin loan request
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/borrow-and-repay/Margin-Account-Borrow-Repay" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/borrow-repay#margin-account-borrow-repay" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/margin/borrow-repay
         /// </para>
@@ -526,7 +526,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Repays a margin loan
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/borrow-and-repay/Margin-Account-Borrow-Repay" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/borrow-repay#margin-account-borrow-repay" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/margin/borrow-repay
         /// </para>
@@ -544,7 +544,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets margin transfer history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/transfer" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/transfer#get-cross-margin-transfer-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/transfer
         /// </para>
@@ -564,7 +564,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets margin borrow records
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/borrow-and-repay/Query-Borrow-Repay" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/borrow-repay#query-borrow-repay-records-in-margin-account" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/borrow-repay
         /// </para>
@@ -586,7 +586,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets margin repay records
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/borrow-and-repay/Query-Borrow-Repay" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/borrow-repay#query-borrow-repay-records-in-margin-account" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/borrow-repay
         /// </para>
@@ -608,7 +608,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets margin interest history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/borrow-and-repay/Get-Interest-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/borrow-repay#get-interest-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/interestHistory
         /// </para>
@@ -629,7 +629,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets margin interest rate history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/borrow-and-repay/Query-Margin-Interest-Rate-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/borrow-repay#query-margin-interest-rate-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/interestRateHistory
         /// </para>
@@ -648,7 +648,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets cross margin interest data
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/account/Query-Cross-Margin-Fee-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-margin-fee-data" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/crossMarginData
         /// </para>
@@ -664,7 +664,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Get history of forced liquidations
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#get-force-liquidation-record" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/forceLiquidationRec
         /// </para>
@@ -683,7 +683,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets cross margin account details
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/account/Query-Cross-Margin-Account-Details" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-margin-account-details" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/account
         /// </para>
@@ -697,7 +697,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the maximum borrowable amount
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/borrow-and-repay/Query-Max-Borrow" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/borrow-repay#query-max-borrow" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/maxBorrowable
         /// </para>
@@ -713,7 +713,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the maximum transferable amount
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/transfer/Query-Max-Transfer-Out-Amount" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/transfer#query-max-transfer-out-amount" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/maxTransferable
         /// </para>
@@ -729,7 +729,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets isolated margin account information
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/account/Query-Isolated-Margin-Account-Info" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-isolated-margin-account-info" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/isolated/account
         /// </para>
@@ -744,7 +744,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the maximum number of enabled isolated margin accounts
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/account/Query-Enabled-Isolated-Margin-Account-Limit" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-enabled-isolated-margin-account-limit" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/isolated/accountLimit
         /// </para>
@@ -759,7 +759,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Enable an isolated margin account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/account/Enable-Isolated-Margin-Account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#enable-isolated-margin-account" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/margin/isolated/account
         /// </para>
@@ -774,7 +774,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Disables an isolated margin account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/account/Disable-Isolated-Margin-Account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#disable-isolated-margin-account" /><br />
         /// Endpoint:<br />
         /// DELETE /sapi/v1/margin/isolated/account
         /// </para>
@@ -790,7 +790,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets isolated margin order rate limits
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Query-Current-Margin-Order-Count-Usage" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#query-current-margin-order-count-usage" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/rateLimit/order
         /// </para>
@@ -805,7 +805,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// The token is valid for up to 24 hours.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade-data-stream" /><br />
+        /// <a href="https://developers.binance.com/en/docs/products/margin-trading/listen-token-data-stream#http-request--post-sapiv1userlistentoken" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/userDataStream
         /// </para>
@@ -820,7 +820,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the trading status for the current account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/account/account-api-trading-status" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/account#account-api-trading-status" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/account/apiTradingStatus
         /// </para>
@@ -834,7 +834,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the current used order rate limits
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/account-endpoints#query-unfilled-order-count-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/account#rate-limit-order" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/rateLimit/order
         /// </para>
@@ -848,7 +848,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets rebate history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/rebate/rest-api" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-rebate/api/rest-api/~#get-spot-rebate-history-records" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/rebate/taxQuery
         /// </para>
@@ -865,7 +865,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets portfolio margin account information
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-classic-portfolio-margin-account-info-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin-pro/api/rest-api/account#get-portfolio-margin-pro-account-info" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/portfolio/account
         /// </para>
@@ -879,7 +879,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets portfolio margin account collateral rates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#classic-portfolio-margin-collateral-rate-market_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin-pro/api/rest-api/market-data#portfolio-margin-collateral-rate" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/portfolio/collateralRate
         /// </para>
@@ -893,7 +893,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets portfolio margin bankruptcy loan amount
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#query-classic-portfolio-margin-bankruptcy-loan-amount-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin-pro/api/rest-api/account#query-portfolio-margin-pro-bankruptcy-loan-amount" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/portfolio/pmLoan
         /// </para>
@@ -907,7 +907,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Repays portfolio margin bankruptcy loan
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#classic-portfolio-margin-bankruptcy-loan-repay" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin-pro/api/rest-api/account#portfolio-margin-pro-bankruptcy-loan-repay" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/portfolio/repay
         /// </para>
@@ -921,7 +921,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets BUSD convert history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#busd-convert-history-user_data" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L8515" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/asset/convert-transfer/queryByPage
         /// </para>
@@ -942,7 +942,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets cloud mining payment and refund history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-cloud-mining-payment-and-refund-history-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/asset#get-cloud-mining-payment-and-refund-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/asset/ledger-transfer/cloud-mining/queryByPage
         /// </para>
@@ -963,7 +963,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Adjusts cross margin maximum leverage
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#adjust-cross-margin-max-leverage" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/margin/max-leverage
         /// </para>
@@ -978,7 +978,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets isolated margin fee data for a specific VIP level or the current user level
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/account/Query-Isolated-Margin-Fee-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-isolated-margin-fee-data" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/isolatedMarginData
         /// </para>
@@ -994,7 +994,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets cross and isolated margin capital flow data for the last 90 days
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/account/Query-Cross-Isolated-Margin-Capital-Flow" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-isolated-margin-capital-flow" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/capital-flow
         /// </para>
@@ -1015,7 +1015,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets assets eligible for small liability exchange
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Get-Small-Liability-Exchange-Coin-List" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#get-small-liability-exchange-coin-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/exchange-small-liability
         /// </para>
@@ -1029,7 +1029,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Executes a cross margin small liability exchange
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Small-Liability-Exchange" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#small-liability-exchange" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/margin/exchange-small-liability
         /// </para>
@@ -1044,7 +1044,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets small liability exchange history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/trade/Get-Small-Liability-Exchange-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/trade#get-small-liability-exchange-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/exchange-small-liability-history
         /// </para>
@@ -1062,7 +1062,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the trade fee for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/asset/trade-fee" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/asset#trade-fee" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/asset/tradeFee
         /// </para>
@@ -1077,7 +1077,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets account VIP level and margin/futures enabled status
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/account" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/account#account-info" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/account/info
         /// </para>
@@ -1091,7 +1091,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets current account commission rates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/account-endpoints#query-commission-rates-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/account#account-commission" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/account/commission
         /// </para>
@@ -1106,7 +1106,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Starts a risk data user stream by requesting a listen key. The stream closes after 60 minutes unless keep-alive requests are sent.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/risk-data-stream/Start-User-Data-Stream" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#start-user-data-stream" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/margin/listen-key
         /// </para>
@@ -1119,7 +1119,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Sends a keep-alive for the current risk data user stream listen key. The stream auto-closes after 60 minutes if no keep-alive is sent.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/risk-data-stream/Keepalive-User-Data-Stream" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#keepalive-user-data-stream" /><br />
         /// Endpoint:<br />
         /// PUT /sapi/v1/margin/listen-key
         /// </para>
@@ -1133,7 +1133,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Stops the current user stream
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/risk-data-stream/Close-User-Data-Stream" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#close-user-data-stream" /><br />
         /// Endpoint:<br />
         /// DELETE /sapi/v1/margin/listen-key
         /// </para>
@@ -1147,7 +1147,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Submit a withdraw request with questionnaire required for certain regions
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/travel-rule/withdraw" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#withdraw-travel-rule" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/localentity/withdraw/apply
         /// </para>
@@ -1183,7 +1183,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets travel rule withdrawal history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/travel-rule/withdraw-history-v2" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#withdraw-history-v2" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v2/localentity/withdraw/history
         /// </para>
@@ -1219,7 +1219,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets travel rule requirements
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/travel-rule/questionnaire-requirements" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#check-questionnaire-requirements" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/localentity/questionnaire-requirements
         /// </para>
@@ -1235,7 +1235,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the travel rule address verification list
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/travel-rule/address-verification-list" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#fetch-address-verification-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/addressVerify/list
         /// </para>
@@ -1251,7 +1251,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the travel rule VASP list
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/travel-rule/onboarded-vasp-list" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#vasp-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/localentity/vasp
         /// </para>
@@ -1265,7 +1265,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
 
         /// <summary>
         /// Gets the list of countries supported for travel rule questionnaires
-        /// <para><a href="https://developers.binance.com/docs/wallet/travel-rule/country-list" /></para>
+        /// <para><a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#get-country-list" /></para>
         /// </summary>
         /// <param name="receiveWindow">The receive window for which this request is active. When the request takes longer than this to complete the server will reject the request</param>
         /// <param name="ct">Cancellation token</param>
@@ -1276,7 +1276,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
 
         /// <summary>
         /// Gets the list of valid region/city values for a given country for use in travel rule questionnaire city fields
-        /// <para><a href="https://developers.binance.com/docs/wallet/travel-rule/region-list" /></para>
+        /// <para><a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#get-region-list" /></para>
         /// </summary>
         /// <param name="countryCode">["<c>countryCode</c>"] ISO 2-digit country code, lower case (e.g. "au")</param>
         /// <param name="receiveWindow">The receive window for which this request is active. When the request takes longer than this to complete the server will reject the request</param>
@@ -1291,7 +1291,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets travel rule deposit history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/travel-rule/deposit-history-v2" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#deposit-history-v2" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v2/localentity/deposit/history
         /// </para>
@@ -1325,7 +1325,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Submits a deposit travel rule questionnaire
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/travel-rule/deposit-provide-info-v2" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#submit-deposit-questionnaire-v2" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v2/localentity/deposit/provide-info
         /// </para>

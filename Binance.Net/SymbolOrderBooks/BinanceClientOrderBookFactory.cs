@@ -18,9 +18,12 @@ namespace Binance.Net.SymbolOrderBooks
         }
 
         /// <inheritdoc />
-        public IClientOrderBook Create(SharedSymbol symbol, ExchangeParameters? exchangeParameters = null)
+        public override IClientOrderBook Create(
+            SharedSymbol symbol,
+            int? levels = null,
+            ExchangeParameters? exchangeParameters = null)
         {
-            var config = new BookConfig()
+            var config = new BookConfig(levels, null)
             {
                 SkipSequenceCheckFirstUpdateAfterSnapshotSet = true,
                 MinFirstBufferedUpdateWait = TimeSpan.FromMilliseconds(100),

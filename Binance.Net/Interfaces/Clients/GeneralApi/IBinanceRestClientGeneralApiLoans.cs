@@ -13,7 +13,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get LTV information and collateral limit of collateral assets. The collateral limit is shown in USD value.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/flexible-rate/market-data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-collateral-assets-data" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v2/loan/flexible/collateral/data
         /// </para>
@@ -28,7 +28,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get interest rate and borrow limit of loanable assets. The borrow limit is shown in USD value.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/flexible-rate/market-data/Get-Flexible-Loan-Assets-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-assets-data" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v2/loan/flexible/loanable/data
         /// </para>
@@ -43,7 +43,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Borrows a flexible loan
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/flexible-rate/trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#flexible-loan-borrow" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v2/loan/flexible/borrow
         /// </para>
@@ -61,7 +61,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Repays a flexible loan
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/flexible-rate/trade/Flexible-Loan-Repay" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#flexible-loan-repay" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v2/loan/flexible/repay
         /// </para>
@@ -80,7 +80,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Repays a flexible loan using collateral
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/flexible-rate/trade/Flexible-Loan-Collateral-Repay" /><br />
+        /// <a href="https://developers.binance.com/en/docs/products/crypto-loan/change-log#2024-12-20" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v2/loan/flexible/repay/collateral
         /// </para>
@@ -99,7 +99,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Adjust LTV for a loan
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/flexible-rate/trade/Flexible-Loan-Adjust-LTV" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#flexible-loan-adjust-ltv" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v2/loan/flexible/adjust/ltv
         /// </para>
@@ -117,7 +117,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get flexible loan LTV adjustment history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/flexible-rate/user-information" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-ltv-adjustment-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v2/loan/flexible/ltv/adjustment/history
         /// </para>
@@ -137,7 +137,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get the latest rate of collateral coin/loan coin when using collateral repay.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/flexible-rate/user-information/Check-Collateral-Repay-Rate" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#check-collateral-repay-rate" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v2/loan/flexible/repay/rate
         /// </para>
@@ -153,7 +153,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get flexible borrow order history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/flexible-rate/user-information/Get-Flexible-Loan-Borrow-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-borrow-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v2/loan/flexible/borrow/history
         /// </para>
@@ -173,7 +173,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get ongoing flexible loan orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/flexible-rate/user-information/Get-Flexible-Loan-Ongoing-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-ongoing-orders" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v2/loan/flexible/ongoing/orders
         /// </para>
@@ -191,7 +191,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get flexible loan liquidation history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/flexible-rate/user-information/Get-Flexible-Loan-Liquidation-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-liquidation-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v2/loan/flexible/liquidation/history
         /// </para>
@@ -211,7 +211,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get flexible loan repayment history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/flexible-rate/user-information/Get-Flexible-Loan-Repayment-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-repayment-history" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v2/loan/flexible/repay/history
         /// </para>
@@ -231,7 +231,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get income history from stable crypto loans
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/stable-rate/market-data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/products/crypto-loan/change-log#2026-10-16" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/income
         /// </para>
@@ -250,7 +250,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get stable borrow order history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/stable-rate/user-information" /><br />
+        /// <a href="https://developers.binance.com/en/docs/products/crypto-loan/change-log#2026-10-16" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/borrow/history
         /// </para>
@@ -271,7 +271,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get LTV adjustment history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/stable-rate/user-information/Get-Loan-LTV-Adjustment-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/products/crypto-loan/change-log#2026-10-16" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/ltv/adjustment/history
         /// </para>
@@ -292,7 +292,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get stable loan repayment history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/crypto_loan/stable-rate/user-information/Get-Loan-Repayment-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/products/crypto-loan/change-log#2026-10-16" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/loan/repay/history
         /// </para>

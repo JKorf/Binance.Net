@@ -12,7 +12,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets auto invest source and target assets
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/market-data" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L21450" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/lending/auto-invest/all/asset
         /// </para>
@@ -25,7 +25,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets source assets info
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/market-data/Query-source-asset-list" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L21498" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/lending/auto-invest/source-asset/list
         /// </para>
@@ -42,7 +42,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets target assets info
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/market-data/Get-target-asset-list" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L21326" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/lending/auto-invest/target-asset/list
         /// </para>
@@ -57,7 +57,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets target asset ROIs
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/market-data/Get-target-asset-ROI-data" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L21397" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/lending/auto-invest/target-asset/roi/list
         /// </para>
@@ -71,7 +71,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets index info
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/market-data/Query-Index-Details" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L22339" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/lending/auto-invest/index/info
         /// </para>
@@ -84,7 +84,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets auto invest plans
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/market-data/Get-list-of-plans" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L21867" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/lending/auto-invest/plan/list
         /// </para>
@@ -98,7 +98,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Creates a one-time transaction
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/trade" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L22549" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/lending/auto-invest/one-off
         /// </para>
@@ -118,7 +118,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Edits the status of a plan
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/trade/Change-Plan-Status" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L21807" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/lending/auto-invest/plan/edit-status
         /// </para>
@@ -133,7 +133,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Edits a plan
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/trade/Investment-plan-adjustment" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L21707" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/lending/auto-invest/plan/edit
         /// </para>
@@ -155,7 +155,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Redeems an index-linked plan
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/trade/Index-Linked-Plan-Redemption" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L22706" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/lending/auto-invest/redeem
         /// </para>
@@ -171,7 +171,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets subscription transaction history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/trade/Query-subscription-transaction-history" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L22207" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/lending/auto-invest/history/list
         /// </para>
@@ -191,7 +191,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets one-time transaction status
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/trade/Query-One-Time-Transaction-Status" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L22649" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/lending/auto-invest/one-off/status
         /// </para>
@@ -206,7 +206,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Creates a new investment plan
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/trade/Investment-plan-creation" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L21588" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/lending/auto-invest/plan/add
         /// </para>
@@ -230,7 +230,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets index-linked plan redemption history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/trade/Query-Index-Linked-Plan-Redemption" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L22768" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/lending/auto-invest/redeem/history
         /// </para>
@@ -249,7 +249,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets holding details of a plan
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/trade/Query-holding-details-of-the-plan" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L22023" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/lending/auto-invest/plan/id
         /// </para>
@@ -264,7 +264,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets index-linked plan position details
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/trade/Query-Index-Linked-Plan-Position-Details" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L22409" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/lending/auto-invest/index/user-summary
         /// </para>
@@ -278,7 +278,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets index-linked plan rebalance history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/auto_invest/trade/Index-Linked-Plan-Rebalance-Details" /><br />
+        /// <a href="https://github.com/binance/binance-api-swagger/blob/b6efbd19f529f1fbcdb9a4f5a042ce69a641cfb9/spot_api.yaml#L22864" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/lending/auto-invest/rebalance/history
         /// </para>

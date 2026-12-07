@@ -39,7 +39,8 @@ namespace Binance.Net.Clients.CoinFuturesApi
                SubscribeOrderBookOptions,
                SubscribePositionOptions,
                PlaceFuturesOrderOptions,
-               CancelFuturesOrderOptions
+               CancelFuturesOrderOptions,
+               SubscribeIncrementalOrderBookOptions
                );
         }
 

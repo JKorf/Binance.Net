@@ -9,7 +9,7 @@ namespace Binance.Net.Clients.SpotApi
     {
         #region Subscribe To Order Book Updates
 
-        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, new[] { 5, 10, 20 })
+        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, new[] { 5, 10, 20 }, false)
         {
             SupportsMultipleSymbols = true,
             MaxSymbolCount = 200
@@ -33,7 +33,7 @@ namespace Binance.Net.Clients.SpotApi
         #region Subscribe To Incremental Order Book Updates
 
         public SubscribeIncrementalOrderBookOptions SubscribeIncrementalOrderBookOptions { get; }
-            = new SubscribeIncrementalOrderBookOptions(_exchangeName, false, [5000], SharedOrderBookSubscriptionType.OnlyIncremental)
+            = new SubscribeIncrementalOrderBookOptions(_exchangeName, false, [], true, SharedOrderBookSubscriptionType.OnlyIncremental)
         {
             SupportsMultipleSymbols = true,
             MaxSymbolCount = 200

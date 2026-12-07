@@ -13,7 +13,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Pings the Binance Futures API
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#test-connectivity" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/ping
         /// </para>
@@ -26,7 +26,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets the server time. This method can also determine the offset between server and local time for subsequent API calls
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Check-Server-time" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#check-server-time" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/time
         /// </para>
@@ -40,7 +40,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets information about the exchange including rate limits and symbol list
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Exchange-Information" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#exchange-information" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/exchangeInfo
         /// </para>
@@ -53,7 +53,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets the recent trades for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Recent-Trades-List" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#recent-trades-list" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/trades
         /// </para>
@@ -68,7 +68,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets historical trades for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Old-Trades-Lookup" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#old-trades-lookup" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/historicalTrades
         /// </para>
@@ -84,7 +84,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets compressed aggregate trades. Trades that fill at the same time, from the same order, with the same price will have the quantity aggregated.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Compressed-Aggregate-Trades-List" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#compressed-aggregate-trades-list" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/aggTrades
         /// </para>
@@ -102,7 +102,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets candlestick data for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Kline-Candlestick-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#kline-candlestick-data" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/klines
         /// </para>
@@ -121,7 +121,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets premium index kline data for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Premium-Index-Kline-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#premium-index-kline-data" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/premiumIndexKlines
         /// </para>
@@ -140,7 +140,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets funding rate info for symbols that had FundingRateCap/FundingRateFloor/fundingIntervalHours adjustments
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Get-Funding-Infoo" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#get-funding-rate-info" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/fundingInfo
         /// </para>
@@ -153,7 +153,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets funding rate history for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Get-Funding-Rate-History-of-Perpetual-Futures" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#get-funding-rate-history-of-perpetual-futures" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/fundingRate
         /// </para>
@@ -170,7 +170,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets Top Trader Long/Short Ratio (Accounts)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Top-Long-Short-Account-Ratio" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#top-trader-long-short-ratio-accounts" /><br />
         /// Endpoint:<br />
         /// GET /futures/data/topLongShortAccountRatio
         /// </para>
@@ -188,7 +188,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets Top Trader Long/Short Ratio (Positions)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Top-Trader-Long-Short-Ratio" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#top-trader-long-short-ratio-positions" /><br />
         /// Endpoint:<br />
         /// GET /futures/data/topLongShortPositionRatio
         /// </para>
@@ -206,7 +206,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets Global Long/Short Ratio (Accounts)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Long-Short-Ratio" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#long-short-ratio" /><br />
         /// Endpoint:<br />
         /// GET /futures/data/globalLongShortAccountRatio
         /// </para>
@@ -224,7 +224,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Kline/candlestick bars for the mark price of a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Mark-Price-Kline-Candlestick-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#mark-price-kline-candlestick-data" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/markPriceKlines
         /// </para>
@@ -242,7 +242,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets the order book for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Order-Book" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#order-book" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/depth
         /// </para>
@@ -257,7 +257,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets mark price and funding rate for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Price-and-Mark-Price" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#index-price-and-mark-price" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/premiumIndex
         /// </para>
@@ -272,7 +272,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets candlestick data for the provided pair
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Continuous-Contract-Kline-Candlestick-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#continuous-contract-kline-candlestick-data" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/continuousKlines
         /// </para>
@@ -291,7 +291,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets candlestick data for the provided pair
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Price-Kline-Candlestick-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#index-price-kline-candlestick-data" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/indexPriceKlines
         /// </para>
@@ -309,7 +309,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets 24-hour ticker statistics
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/24hr-Ticker-Price-Change-Statistics" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#ticker24hr-price-change-statistics" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/ticker/24hr
         /// </para>
@@ -324,7 +324,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets the best price/quantity on the order book for a symbol.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Symbol-Order-Book-Ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#symbol-order-book-ticker" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/ticker/bookTicker
         /// </para>
@@ -339,7 +339,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets present open interest of a specific symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Open-Interest" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#open-interest" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/openInterest
         /// </para>
@@ -353,7 +353,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets Open Interest History
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Open-Interest-Statistics" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#open-interest-statistics" /><br />
         /// Endpoint:<br />
         /// GET /futures/data/openInterestHist
         /// </para>
@@ -372,7 +372,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets Taker Buy/Sell Volume Ratio
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Taker-Buy-Sell-Volume" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#taker-buy-sell-volume" /><br />
         /// Endpoint:<br />
         /// GET /futures/data/takerBuySellVol
         /// </para>
@@ -391,7 +391,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets basis
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Basis" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#basis" /><br />
         /// Endpoint:<br />
         /// GET /futures/data/basis
         /// </para>
@@ -410,7 +410,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets prices for symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Symbol-Price-Ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#symbol-price-ticker" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/ticker/price
         /// </para>
@@ -425,7 +425,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Gets index price constituents for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Index-Constituents" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#query-index-price-constituents" /><br />
         /// Endpoint:<br />
         /// GET /dapi/v1/constituents
         /// </para>

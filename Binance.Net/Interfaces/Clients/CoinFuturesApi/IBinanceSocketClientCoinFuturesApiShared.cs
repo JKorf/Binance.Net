@@ -36,6 +36,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         ISubscribeBalancesSocket,
         ISubscribePositionsSocket,
         IPlaceFuturesOrderSocket,
-        ICancelFuturesOrderSocket
+        ICancelFuturesOrderSocket,
+        ISubscribeIncrementalOrderBookSocket
     { }
 }

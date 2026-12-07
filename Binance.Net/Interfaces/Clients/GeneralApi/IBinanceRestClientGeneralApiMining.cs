@@ -12,7 +12,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets mining coins info
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#acquiring-coinname-market_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-mining/api/rest-api/~#acquiring-coinname" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/mining/pub/coinList
         /// </para>
@@ -25,7 +25,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets mining algorithms info
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#acquiring-algorithm-market_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-mining/api/rest-api/~#acquiring-algorithm" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/mining/pub/algoList
         /// </para>
@@ -38,7 +38,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets miner details
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#request-for-detail-miner-list-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-mining/api/rest-api/~#request-for-detail-miner-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/mining/worker/detail
         /// </para>
@@ -54,7 +54,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets miner list
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#request-for-miner-list-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-mining/api/rest-api/~#request-for-miner-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/mining/worker/list
         /// </para>
@@ -73,7 +73,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets revenue list
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#earnings-list-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-mining/api/rest-api/~#earnings-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/mining/payment/list
         /// </para>
@@ -93,7 +93,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets other revenue list
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#extra-bonus-list-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-mining/api/rest-api/~#extra-bonus-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/mining/payment/other
         /// </para>
@@ -113,7 +113,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets mining statistics
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#statistic-list-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-mining/api/rest-api/~#statistic-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/mining/statistics/user/status
         /// </para>
@@ -128,7 +128,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets mining account list
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#account-list-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-mining/api/rest-api/~#account-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/mining/statistics/user/list
         /// </para>
@@ -143,7 +143,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets hash rate resale list
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#hashrate-resale-list-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-mining/api/rest-api/~#hashrate-resale-list" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/mining/hash-transfer/config/details/list
         /// </para>
@@ -158,7 +158,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets hash rate resale details
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#hashrate-resale-detail-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-mining/api/rest-api/~#hashrate-resale-detail" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/mining/hash-transfer/profit/details
         /// </para>
@@ -175,7 +175,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Places a hashrate resale request
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#hashrate-resale-request-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-mining/api/rest-api/~#hashrate-resale-request" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/mining/hash-transfer/config
         /// </para>
@@ -194,7 +194,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Cancels hashrate resale configuration
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#cancel-hashrate-resale-configuration-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-mining/api/rest-api/~#cancel-hashrate-resale-configuration" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/mining/hash-transfer/config/cancel
         /// </para>
@@ -209,7 +209,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Gets mining account earnings
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#mining-account-earning-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-mining/api/rest-api/~#mining-account-earning" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/mining/payment/uid
         /// </para>

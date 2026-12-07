@@ -11,7 +11,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get Futures Lead Trader Status
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#copy-trading-endpoints" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-copy-trading/api/rest-api/future-copy-trading#get-futures-lead-trader-status" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/copyTrading/futures/userStatus
         /// </para>
@@ -26,7 +26,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get Futures Lead Trading Symbol Whitelist
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-futures-lead-trading-symbol-whitelist-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-copy-trading/api/rest-api/future-copy-trading#get-futures-lead-trading-symbol-whitelist" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/copyTrading/futures/leadSymbol
         /// </para>

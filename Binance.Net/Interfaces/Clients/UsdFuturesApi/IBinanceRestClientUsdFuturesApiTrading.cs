@@ -14,7 +14,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Places a new order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#new-order" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/order
         /// </para>
@@ -68,7 +68,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Places multiple orders in one call
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Place-Multiple-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#place-multiple-orders" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/batchOrders
         /// </para>
@@ -86,7 +86,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Retrieves data for a specific order. Either orderId or origClientOrderId should be provided.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Query-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#query-order" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/order
         /// </para>
@@ -103,7 +103,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Cancels a pending order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-order" /><br />
         /// Endpoint:<br />
         /// DELETE /fapi/v1/order
         /// </para>
@@ -120,7 +120,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Cancels all open orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-All-Open-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-all-open-orders" /><br />
         /// Endpoint:<br />
         /// DELETE /fapi/v1/allOpenOrders
         /// </para>
@@ -136,7 +136,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// so that the existing countdown time can be canceled and replaced by a new one.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Auto-Cancel-All-Open-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#auto-cancel-all-open-orders" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/countdownCancelAll
         /// </para>
@@ -152,7 +152,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Cancels multiple orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-Multiple-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-multiple-orders" /><br />
         /// Endpoint:<br />
         /// DELETE /fapi/v1/batchOrders
         /// </para>
@@ -169,7 +169,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Edit an existing order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Modify-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#modify-order" /><br />
         /// Endpoint:<br />
         /// PUT /fapi/v1/order
         /// </para>
@@ -201,7 +201,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Edit multiple existing orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Modify-Multiple-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#modify-multiple-orders" /><br />
         /// Endpoint:<br />
         /// PUT /fapi/v1/batchOrders
         /// </para>
@@ -219,7 +219,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets order edit history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Get-Order-Modify-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#get-order-modify-history" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/orderAmendment
         /// </para>
@@ -239,7 +239,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Retrieves data for a specific open order. Either orderId or origClientOrderId should be provided.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Query-Current-Open-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#query-current-open-order" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/openOrder
         /// </para>
@@ -256,7 +256,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets a list of open orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Current-All-Open-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#current-all-open-orders" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/openOrders
         /// </para>
@@ -271,7 +271,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets all orders for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/All-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#all-orders" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/allOrders
         /// </para>
@@ -290,7 +290,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets a list of users forced orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Users-Force-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#users-force-orders" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/forceOrders
         /// </para>
@@ -310,7 +310,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets all user trades for provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Account-Trade-List" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#account-trade-list" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/userTrades
         /// </para>
@@ -330,7 +330,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Places a new Volume Participation order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/algo/future-algo" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-algo-trading/api/rest-api/future-algo#volume-participation-future-algo" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/algo/futures/newOrderVp
         /// </para>
@@ -362,7 +362,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Places a new Time Weighted Average Price order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/algo/future-algo/Time-Weighted-Average-Price-New-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-algo-trading/api/rest-api/future-algo#time-weighted-average-price-future-algo" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/algo/futures/newOrderTwap
         /// </para>
@@ -394,7 +394,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Cancel an algo order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/algo/future-algo/Cancel-Algo-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-algo-trading/api/rest-api/future-algo#cancel-algo-order-future-algo" /><br />
         /// Endpoint:<br />
         /// DELETE /sapi/v1/algo/futures/order
         /// </para>
@@ -409,7 +409,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets list of open algo orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/algo/future-algo/Query-Current-Algo-Open-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-algo-trading/api/rest-api/future-algo#query-current-algo-open-orders-future-algo" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/algo/futures/openOrders
         /// </para>
@@ -423,7 +423,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets list of closed algo orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/algo/future-algo/Query-Historical-Algo-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-algo-trading/api/rest-api/future-algo#query-historical-algo-orders-future-algo" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/algo/futures/historicalOrders
         /// </para>
@@ -443,7 +443,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets algo sub orders overview
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/algo/future-algo/Query-Sub-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/advanced-trading-algo-trading/api/rest-api/future-algo#query-sub-orders-future-algo" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/algo/futures/subOrders
         /// </para>
@@ -460,7 +460,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets position information
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Position-Information-V3" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#position-information-v3" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v3/positionRisk
         /// </para>
@@ -475,7 +475,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets a convert quote
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/convert/Send-quote-request" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/convert#send-quote-request" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/convert/getQuote
         /// </para>
@@ -493,7 +493,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Accepts a convert quote
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/convert/Accept-Quote" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/convert#accept-the-offered-quote" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/convert/acceptQuote
         /// </para>
@@ -507,7 +507,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets status of a convert order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/convert/Order-Status" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/convert#order-status" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/convert/orderStatus
         /// </para>
@@ -522,7 +522,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Places a new conditional order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/New-Algo-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#new-algo-order" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/algoOrder
         /// </para>
@@ -574,7 +574,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Cancels an active conditional order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-Algo-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-algo-order" /><br />
         /// Endpoint:<br />
         /// DELETE /fapi/v1/algoOrder
         /// </para>
@@ -594,7 +594,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Cancels all open conditional orders on a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Cancel-All-Algo-Open-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-all-algo-open-orders" /><br />
         /// Endpoint:<br />
         /// DELETE /fapi/v1/algoOpenOrders
         /// </para>
@@ -612,7 +612,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets all open conditional orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Current-All-Algo-Open-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#current-all-algo-open-orders" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/openAlgoOrders
         /// </para>
@@ -634,7 +634,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets info on a specific conditional order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Query-Algo-Order" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#query-algo-order" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/algoOrder
         /// </para>
@@ -654,7 +654,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets all conditional orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Query-All-Algo-Orders" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#query-all-algo-orders" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/allAlgoOrders
         /// </para>

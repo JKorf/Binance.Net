@@ -11,8 +11,8 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// Query Client If The New User.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apiAgent-API-EN/api_rebate_endpoints_futures_EN/" /><br />
-        /// <a href="https://binance-docs.github.io/apiAgent-API-CN/api_rebate_endpoints_futures_CN/" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/vip-and-institutional-oms/api/rest-api/futures#query-futures-client-new-user-status" /><br />
+        /// <a href="https://developers.binance.com/zh-CN/docs/catalog/vip-and-institutional-oms/api/rest-api/futures#query-futures-client-new-user-status" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/apiReferral/ifNewUser
         /// </para>

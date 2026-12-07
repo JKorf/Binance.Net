@@ -16,7 +16,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets withdraw and deposit details per asset
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/wallet/asset" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/asset#asset-detail" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/asset/assetDetail
         /// </para>
@@ -38,7 +38,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Pings the Binance API
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#test-connectivity" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/general#ping" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ping
         /// </para>
@@ -51,7 +51,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the current Binance server time
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#check-server-time" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/general#time" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/time
         /// </para>
@@ -64,7 +64,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets information about the exchange including rate limits and symbol list
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#exchange-information" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/general#exchange-info" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/exchangeInfo
         /// </para>
@@ -79,7 +79,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets information about the exchange including rate limits and information on the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#exchange-information" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/general#exchange-info" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/exchangeInfo
         /// </para>
@@ -94,7 +94,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets information about the exchange including rate limits and information on the provided symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#exchange-information" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/general#exchange-info" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/exchangeInfo
         /// </para>
@@ -110,7 +110,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets information about the exchange including rate limits and information on the provided symbol based on an account permission
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#exchange-information" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/general#exchange-info" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/exchangeInfo
         /// </para>
@@ -126,7 +126,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets information about the exchange including rate limits and information on the provided symbols based on account permissions
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#exchange-information" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/general#exchange-info" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/exchangeInfo
         /// </para>
@@ -142,7 +142,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the status of the Binance platform
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#system-status-system" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/others#system-status" /><br />
         /// Endpoint:<br />
         /// /sapi/v1/system/status
         /// </para>
@@ -155,7 +155,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the recent trades for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#recent-trades-list" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#get-trades" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/trades
         /// </para>
@@ -170,7 +170,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the historical trades for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#old-trade-lookup" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#historical-trades" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/historicalTrades
         /// </para>
@@ -186,7 +186,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets compressed, aggregate trades. Trades that fill at the same time, from the same order, with the same price will have the quantity aggregated.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#compressedaggregate-trades-list" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#agg-trades" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/aggTrades
         /// </para>
@@ -204,7 +204,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets candlestick data for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#klinecandlestick-data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#klines" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/klines
         /// </para>
@@ -223,7 +223,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets candlestick data for the provided symbol. Returns modified kline data optimized for candlestick chart presentation
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#uiklines" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ui-klines" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/uiKlines
         /// </para>
@@ -242,7 +242,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the order book for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#order-book" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#depth" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/depth
         /// </para>
@@ -257,7 +257,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the current average price for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#current-average-price" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#avg-price" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/avgPrice
         /// </para>
@@ -271,7 +271,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets 24-hour ticker statistics for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#24hr-ticker-price-change-statistics" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ticker24hr" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ticker/24hr
         /// </para>
@@ -286,7 +286,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets 24-hour ticker statistics for the provided symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#24hr-ticker-price-change-statistics" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ticker24hr" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ticker/24hr
         /// </para>
@@ -303,7 +303,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets 24-hour ticker statistics for all symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#24hr-ticker-price-change-statistics" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ticker24hr" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ticker/24hr
         /// </para>
@@ -317,7 +317,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets price change statistics for a trading day
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#trading-day-ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ticker-trading-day" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ticker/tradingDay
         /// </para>
@@ -332,7 +332,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets price change statistics for a trading day
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#trading-day-ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ticker-trading-day" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ticker/tradingDay
         /// </para>
@@ -348,7 +348,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets ticker statistics over a rolling time window
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#rolling-window-price-change-statistics" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ticker" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ticker
         /// </para>
@@ -363,7 +363,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets ticker statistics over a rolling time window
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#rolling-window-price-change-statistics" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ticker" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ticker
         /// </para>
@@ -379,7 +379,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the best price/quantity on the order book for a symbol.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#symbol-order-book-ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ticker-book-ticker" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ticker/bookTicker
         /// </para>
@@ -393,7 +393,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the best price/quantity on the order book for a symbol.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#symbol-order-book-ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ticker-book-ticker" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ticker/bookTicker
         /// </para>
@@ -408,7 +408,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the best price/quantity on the order book for all symbols.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#symbol-order-book-ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ticker-book-ticker" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ticker/bookTicker
         /// </para>
@@ -422,7 +422,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the price of a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#symbol-price-ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ticker-price" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ticker/price
         /// </para>
@@ -436,7 +436,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the prices for the provided symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#symbol-price-ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ticker-price" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ticker/price
         /// </para>
@@ -451,7 +451,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the prices for all symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#symbol-price-ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#ticker-price" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/ticker/price
         /// </para>
@@ -465,7 +465,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets all assets available for margin trading
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-all-margin-assets-market_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/market-data#get-all-margin-assets" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/allAssets
         /// </para>
@@ -479,7 +479,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets all asset pairs available for margin trading
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/market-data/Get-All-Cross-Margin-Pairs" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/market-data#get-all-cross-margin-pairs" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/allPairs
         /// </para>
@@ -493,7 +493,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the margin price index for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/market-data/Query-Margin-PriceIndex" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/market-data#query-margin-priceindex" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/priceIndex
         /// </para>
@@ -507,7 +507,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets isolated margin symbol information
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/market-data/Get-All-Isolated-Margin-Symbol" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/market-data#get-all-isolated-margin-symbol" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/isolated/allPairs
         /// </para>
@@ -522,7 +522,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets historical leveraged token kline data
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/futures/en/#historical-blvt-nav-kline-candlestick" /><br />
+        /// <a href="https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/change-log#2020-09-16" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/lvtKlines
         /// </para>
@@ -541,7 +541,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets cross margin collateral ratios
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/market-data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/market-data#cross-margin-collateral-ratio" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/crossMarginCollateralRatio
         /// </para>
@@ -555,7 +555,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets futures hourly interest rates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-a-future-hourly-interest-rate-user_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/borrow-repay#get-future-hourly-interest-rate" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/next-hourly-interest-rate
         /// </para>
@@ -571,7 +571,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets cross and isolated margin delist schedules
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/market-data/Get-Delist-Schedule" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/market-data#get-delist-schedule" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/delist-schedule
         /// </para>
@@ -585,7 +585,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets the assets which are currently restricted for margin trading. Assets in the open long restricted list can only be sold, not bought. Assets in the max collateral exceeded list have reached the platform wide collateral cap and can no longer be transfered in
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/market-data/Get-Margin-Restricted-Assets" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/market-data#get-margin-restricted-assets" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/restricted-asset
         /// </para>
@@ -598,7 +598,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets isolated margin tier data
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/market-data/Query-Isolated-Margin-Tier-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/market-data#query-isolated-margin-tier-data" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/isolatedMarginTier
         /// </para>
@@ -614,7 +614,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets margin available inventory
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/market-data/Query-margin-avaliable-inventory" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/market-data#query-margin-available-inventory" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/available-inventory
         /// </para>
@@ -628,7 +628,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets liability coin leverage brackets in cross margin pro mode
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/margin_trading/market-data/Query-Liability-Coin-Leverage-Bracket-in-Cross-Margin-Pro-Mode" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/market-data#query-liability-coin-leverage-bracket-in-cross-margin-pro-mode" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/margin/leverageBracket
         /// </para>
@@ -641,7 +641,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets all convert pairs
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/convert/market-data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-convert/api/rest-api/market-data#list-all-convert-pairs" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/convert/exchangeInfo
         /// </para>
@@ -656,7 +656,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets quantity precision per asset
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/convert/market-data/Query-order-quantity-precision-per-asset" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-convert/api/rest-api/market-data#query-order-quantity-precision-per-asset" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/convert/assetInfo
         /// </para>
@@ -670,7 +670,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Gets spot symbol delist schedules
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/spot/en/#get-symbols-delist-schedule-for-spot-market_data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/others#get-symbols-delist-schedule-for-spot" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/spot/delist-schedule
         /// </para>
@@ -684,7 +684,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Get order execution rules, checked at the moment the order would execute
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#query-execution-rules" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/general#execution-rules" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/executionRules<br />
         /// </para>
@@ -698,7 +698,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Get reference price for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#query-reference-price" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#reference-price" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/referencePrice<br />
         /// </para>
@@ -711,7 +711,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// Get reference price calculation info for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#query-reference-price" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#reference-price-calculation" /><br />
         /// Endpoint:<br />
         /// GET /api/v3/referencePrice/calculation<br />
         /// </para>

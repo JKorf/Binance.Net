@@ -13,7 +13,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Deprecated. Use <c>Trading.GetPositionsAsync</c> instead.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Position-Information-V2" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#position-information-v2" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v2/positionRisk
         /// </para>
@@ -29,7 +29,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Changes user position mode (Hedge Mode or One-way Mode) for every symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Change-Position-Mode" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#change-position-mode" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/positionSide/dual
         /// </para>
@@ -44,7 +44,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets user position mode (Hedge Mode or One-way Mode) for every symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Current-Position-Mode" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-current-position-mode" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/positionSide/dual
         /// </para>
@@ -58,7 +58,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Requests to change the initial leverage of the given symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Change-Initial-Leverage" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#change-initial-leverage" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/leverage
         /// </para>
@@ -74,7 +74,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Change the margin type for an open position
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Change-Margin-Type" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#change-margin-type" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/marginType
         /// </para>
@@ -90,7 +90,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Change the margin on an open position
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Modify-Isolated-Position-Margin" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#modify-isolated-position-margin" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/positionMargin
         /// </para>
@@ -108,7 +108,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Requests the margin change history for a specific symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Get-Position-Margin-Change-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#get-position-margin-change-history" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/positionMargin/history
         /// </para>
@@ -127,7 +127,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the income history for the futures account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Income-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-income-history" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/income
         /// </para>
@@ -147,7 +147,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets Notional and Leverage Brackets.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Notional-and-Leverage-Brackets" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#notional-and-leverage-brackets" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/leverageBracket
         /// </para>
@@ -162,7 +162,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets position ADL quantile estimations
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Position-ADL-Quantile-Estimation" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#position-adl-quantile-estimation" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/adlQuantile
         /// </para>
@@ -178,7 +178,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets account information, including positions and balances
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Account-Information-V2" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#account-information-v2" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v2/account
         /// </para>
@@ -192,7 +192,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets account information, including positions and balances
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Account-Information-V3" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#account-information-v3" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v3/account
         /// </para>
@@ -206,7 +206,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets account balances
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Futures-Account-Balance-V2" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#futures-account-balance-v3" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v3/balance
         /// </para>
@@ -220,7 +220,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets user multi-assets mode (Multi-Assets Mode or Single-Asset Mode) for every symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Current-Multi-Assets-Mode" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-current-multi-assets-mode" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/multiAssetsMargin
         /// </para>
@@ -234,7 +234,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Sets user multi-assets mode (Multi-Assets Mode or Single-Asset Mode) for every symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Change-Multi-Assets-Mode" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#change-multi-assets-mode" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/multiAssetsMargin
         /// </para>
@@ -249,7 +249,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the current status of the trading rules for the account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Futures-Trading-Quantitative-Rules-Indicators" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#futures-trading-quantitative-rules-indicators" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/apiTradingStatus
         /// </para>
@@ -263,7 +263,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets account commission rates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/User-Commission-Rate" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#user-commission-rate" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/commissionRate
         /// </para>
@@ -278,7 +278,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Start a user stream. The resulting listen key can be used to subscribe to the user stream using the socket client. The stream will close after 60 minutes unless <see cref="KeepAliveUserStreamAsync">KeepAliveUserStreamAsync</see> is called.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Start-User-Data-Stream" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/user-data-streams#start-user-data-stream" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/listenKey
         /// </para>
@@ -291,7 +291,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Keeps the user stream alive. This should be called every 30 minutes to prevent the user stream from being stopped
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Keepalive-User-Data-Stream" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/user-data-streams#keepalive-user-data-stream" /><br />
         /// Endpoint:<br />
         /// PUT /fapi/v1/listenKey
         /// </para>
@@ -305,7 +305,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Stops the user stream; no updates will be sent anymore
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/user-data-streams/Close-User-Data-Stream" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/user-data-streams#close-user-data-stream" /><br />
         /// Endpoint:<br />
         /// DELETE /fapi/v1/listenKey
         /// </para>
@@ -319,7 +319,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets download id for downloading transaction history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Transaction-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-download-id-for-futures-transaction-history" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/income/asyn
         /// </para>
@@ -335,7 +335,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the download link for transaction history by download id
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Futures-Transaction-History-Download-Link-by-Id" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-futures-transaction-history-download-link-by-id" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/income/asyn/id
         /// </para>
@@ -350,7 +350,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets download id for downloading order history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Order-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-download-id-for-futures-order-history" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/order/asyn
         /// </para>
@@ -366,7 +366,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the download link for order history by download id
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Futures-Order-History-Download-Link-by-Id" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-futures-order-history-download-link-by-id" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/order/asyn/id
         /// </para>
@@ -381,7 +381,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets download id for downloading trade history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Download-Id-For-Futures-Trade-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-download-id-for-futures-trade-history" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/trade/asyn
         /// </para>
@@ -397,7 +397,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the download link for trade history by download id
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-Futures-Trade-Download-Link-by-Id" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-futures-trade-download-link-by-id" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/trade/asyn/id
         /// </para>
@@ -412,7 +412,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the order rate limits
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Query-Rate-Limit" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#query-user-rate-limit" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/rateLimit/order
         /// </para>
@@ -426,7 +426,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets BNB burn fee discount status
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Get-BNB-Burn-Status" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-bnb-burn-status" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/feeBurn
         /// </para>
@@ -440,7 +440,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Sets BNB burn fee discount status
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Toggle-BNB-Burn-On-Futures-Trade" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#toggle-bnb-burn-on-futures-trade" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/feeBurn
         /// </para>
@@ -455,7 +455,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets user symbol configuration
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Symbol-Config" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#symbol-configuration" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/symbolConfig
         /// </para>
@@ -470,7 +470,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets user account configuration
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/account/rest-api/Account-Config" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#futures-account-configuration" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/accountConfig
         /// </para>
@@ -484,7 +484,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Signs the TradFi agreement
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/TradFi-Perps" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#futures-tradfi-perps-contract" /><br />
         /// Endpoint:<br />
         /// POST /fapi/v1/stock/contract
         /// </para>

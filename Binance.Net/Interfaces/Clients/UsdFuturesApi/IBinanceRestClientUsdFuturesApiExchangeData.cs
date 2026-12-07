@@ -13,7 +13,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Pings the Binance Futures API
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#test-connectivity" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/ping
         /// </para>
@@ -26,7 +26,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the server time. This method can also determine the offset between server and local time for subsequent API calls
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Check-Server-Time" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#check-server-time" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/time
         /// </para>
@@ -40,7 +40,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets information about the exchange including rate limits and symbol list
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Exchange-Information" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#exchange-information" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/exchangeInfo
         /// </para>
@@ -53,7 +53,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets klines for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Kline-Candlestick-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#kline-candlestick-data" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/klines
         /// </para>
@@ -71,7 +71,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets premium index klines for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Premium-Index-Kline-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#premium-index-kline-data" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/premiumIndexKlines
         /// </para>
@@ -89,7 +89,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets funding rate info for symbols that had FundingRateCap/FundingRateFloor/fundingIntervalHours adjustments
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-Info" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#get-funding-rate-info" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/fundingInfo
         /// </para>
@@ -102,7 +102,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Get funding rate history for the provided symbol or for all symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#get-funding-rate-history" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/fundingRate
         /// </para>
@@ -119,7 +119,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets Top Trader Long/Short Ratio (Accounts)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Top-Long-Short-Account-Ratio" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#top-trader-long-short-ratio-accounts" /><br />
         /// Endpoint:<br />
         /// GET /futures/data/topLongShortAccountRatio
         /// </para>
@@ -137,7 +137,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets Top Trader Long/Short Ratio (Positions)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Top-Trader-Long-Short-Ratio" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#top-trader-long-short-ratio-positions" /><br />
         /// Endpoint:<br />
         /// GET /futures/data/topLongShortPositionRatio
         /// </para>
@@ -155,7 +155,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets Global Long/Short Ratio (Accounts)
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Long-Short-Ratio" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#long-short-ratio" /><br />
         /// Endpoint:<br />
         /// GET /futures/data/globalLongShortAccountRatio
         /// </para>
@@ -173,7 +173,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Kline/candlestick bars for the mark price of a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Mark-Price-Kline-Candlestick-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#mark-price-kline-candlestick-data" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/markPriceKlines
         /// </para>
@@ -191,7 +191,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the order book for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Order-Book" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#order-book" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/depth
         /// </para>
@@ -206,7 +206,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the RPI (Retail Price Improvement) order book for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Order-Book-RPI" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#rpi-order-book" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/rpiDepth
         /// </para>
@@ -220,7 +220,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the most recent trades for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Recent-Trades-List" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#recent-trades-list" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/trades
         /// </para>
@@ -235,7 +235,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets trade history for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Old-Trades-Lookup" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#old-trades-lookup" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/historicalTrades
         /// </para>
@@ -252,7 +252,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets mark price and funding rate for the provided symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Mark-Price" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#mark-price" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/premiumIndex
         /// </para>
@@ -266,7 +266,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets mark price and funding rate for all symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Mark-Price" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#mark-price" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/premiumIndex
         /// </para>
@@ -279,7 +279,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets 24-hour ticker statistics
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/24hr-Ticker-Price-Change-Statistics" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#ticker24hr-price-change-statistics" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/ticker/24hr
         /// </para>
@@ -293,7 +293,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets 24-hour ticker statistics
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/24hr-Ticker-Price-Change-Statistics" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#ticker24hr-price-change-statistics" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/ticker/24hr
         /// </para>
@@ -306,7 +306,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the best price/quantity on the order book for a symbol.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Order-Book-Ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#symbol-order-book-ticker" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/ticker/bookTicker
         /// </para>
@@ -320,7 +320,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the best price/quantity on the order book.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Order-Book-Ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#symbol-order-book-ticker" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/ticker/bookTicker
         /// </para>
@@ -333,7 +333,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets present open interest for a specific symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Open-Interest" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#open-interest" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/openInterest
         /// </para>
@@ -347,7 +347,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets Open Interest History
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Open-Interest-Statistics" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#open-interest-statistics" /><br />
         /// Endpoint:<br />
         /// GET /futures/data/openInterestHist
         /// </para>
@@ -365,7 +365,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets Taker Buy/Sell Volume Ratio
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Taker-BuySell-Volume" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#taker-buy-sell-volume" /><br />
         /// Endpoint:<br />
         /// GET /futures/data/takerlongshortRatio
         /// </para>
@@ -383,7 +383,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets composite index info
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Composite-Index-Symbol-Information" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#composite-index-symbol-information" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/indexInfo
         /// </para>
@@ -398,7 +398,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the price of a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Price-Ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#symbol-price-ticker-v2" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v2/ticker/price
         /// </para>
@@ -412,7 +412,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets the prices for all symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Price-Ticker" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#symbol-price-ticker-v2" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v2/ticker/price
         /// </para>
@@ -425,7 +425,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets candlestick data for the provided pair
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Continuous-Contract-Kline-Candlestick-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#continuous-contract-kline-candlestick-data" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/continuousKlines
         /// </para>
@@ -444,7 +444,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets kline/candlestick data for the index price of a pair
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Index-Price-Kline-Candlestick-Data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#index-price-kline-candlestick-data" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/indexPriceKlines
         /// </para>
@@ -462,7 +462,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets asset indexes for Multi-Assets mode for all symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Multi-Assets-Mode-Asset-Index" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#asset-index" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/assetIndex
         /// </para>
@@ -475,7 +475,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets asset index for Multi-Assets mode for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Multi-Assets-Mode-Asset-Index" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#asset-index" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/assetIndex
         /// </para>
@@ -489,7 +489,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets compressed aggregate trades. Trades that fill at the same time, from the same order, with the same price will have the quantity aggregated.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Compressed-Aggregate-Trades-List" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#compressed-aggregate-trades-list" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/aggTrades
         /// </para>
@@ -507,7 +507,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets basis data
         /// <para>
         /// Docs:<br />
-        /// <a href="https://binance-docs.github.io/apidocs/futures/en/#basis" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#basis" /><br />
         /// Endpoint:<br />
         /// GET /futures/data/basis
         /// </para>
@@ -526,7 +526,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets convert symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/convert" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/convert#list-all-convert-pairs" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/convert/exchangeInfo
         /// </para>
@@ -541,7 +541,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets index price constituents for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Index-Constituents" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#query-index-price-constituents" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/constituents
         /// </para>
@@ -555,7 +555,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets insurance fund balance snapshot for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Insurance-Fund-Balance" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#query-insurance-fund-balance-snapshot" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/insuranceBalance
         /// </para>
@@ -569,7 +569,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets insurance fund balance snapshots for all symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Insurance-Fund-Balance" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#query-insurance-fund-balance-snapshot" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/insuranceBalance
         /// </para>
@@ -582,7 +582,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets ADL risk rating for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/ADL-Risk" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#adl-risk" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/symbolAdlRisk
         /// </para>
@@ -596,7 +596,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets ADL risk ratings for all symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/ADL-Risk" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#adl-risk" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/symbolAdlRisk
         /// </para>
@@ -609,7 +609,7 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         /// Gets trading schedule for TradFi perps
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Trading-Schedule" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#trading-schedule" /><br />
         /// Endpoint:<br />
         /// GET /fapi/v1/tradingSchedule
         /// </para>

@@ -11,7 +11,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Create a single-token gift card
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/gift_card/market-data" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-gift-card/api/rest-api/market-data#create-a-single-token-gift-card" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/giftcard/createCode
         /// </para>
@@ -27,7 +27,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Create a dual-token gift card
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/gift_card/market-data/Create-a-dual-token-gift-card" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-gift-card/api/rest-api/market-data#create-a-dual-token-gift-card" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/giftcard/buyCode
         /// </para>
@@ -44,7 +44,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Redeem a Binance Gift Card
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/gift_card/market-data/Redeem-a-Binance-Gift-Card" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-gift-card/api/rest-api/market-data#redeem-a-binance-gift-card" /><br />
         /// Endpoint:<br />
         /// POST /sapi/v1/giftcard/redeemCode
         /// </para>
@@ -61,7 +61,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Verify Binance Gift Card by Gift Card Number
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/gift_card/market-data/Verify-Binance-Gift-Card-by-Gift-Card-Number" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-gift-card/api/rest-api/market-data#verify-binance-gift-card-by-gift-card-number" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/giftcard/verify
         /// </para>
@@ -76,7 +76,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get Token Limit
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/gift_card/market-data/Fetch-Token-Limit" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-gift-card/api/rest-api/market-data#fetch-token-limit" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/giftcard/buyCode/token-limit
         /// </para>
@@ -92,7 +92,7 @@ namespace Binance.Net.Interfaces.Clients.GeneralApi
         /// Get RSA public key
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/docs/gift_card/market-data/Fetch-RSA-Public-Key" /><br />
+        /// <a href="https://developers.binance.com/en/docs/catalog/investment-and-services-gift-card/api/rest-api/market-data#fetch-rsa-public-key" /><br />
         /// Endpoint:<br />
         /// GET /sapi/v1/giftcard/cryptography/rsa-public-key
         /// </para>
