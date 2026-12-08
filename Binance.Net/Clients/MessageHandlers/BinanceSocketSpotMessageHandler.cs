@@ -17,6 +17,7 @@ namespace Binance.Net.Clients.MessageHandlers
             "listenKeyExpired",
             "eventStreamTerminated",
             "externalLockUpdate",
+            "serverShutdown",
             "MARGIN_LEVEL_STATUS_CHANGE",
             "USER_LIABILITY_CHANGE"
         };

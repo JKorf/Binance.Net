@@ -9,7 +9,9 @@ using CryptoExchange.Net.Testing;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace Binance.Net.UnitTests
@@ -17,6 +19,36 @@ namespace Binance.Net.UnitTests
     [TestFixture]
     public class SocketSubscriptionTests
     {
+        [Test]
+        public async Task SpotShutdownReconnects()
+        {
+            var logger = new LoggerFactory();
+            logger.AddProvider(new TraceLoggerProvider());
+
+            var client = new BinanceSocketClient(Options.Create(new BinanceSocketOptions
+            {
+                OutputOriginalData = true
+            }), logger);
+            var socket = TestHelpers.ConfigureSocketClient(client, "wss://stream.binance.com:9443/stream");
+            socket.OnMessageSend += message =>
+            {
+                using var request = JsonDocument.Parse(message);
+                var id = request.RootElement.GetProperty("id").GetInt32();
+                socket.InvokeMessage($$"""{"result":null,"id":{{id}}}""");
+            };
+
+            var timeout = TimeSpan.FromSeconds(5);
+            var subscription = await client.SpotApi.ExchangeData.SubscribeToTradeUpdatesAsync("BTCUSDT", _ => { }).WaitAsync(timeout);
+            Assert.That(subscription.Success, Is.True, subscription.Error?.ToString());
+
+            var restored = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            subscription.Data.ConnectionRestored += _ => restored.TrySetResult();
+
+            socket.InvokeMessage("{\"stream\":\"!serverShutdown\",\"data\":{\"e\":\"serverShutdown\",\"E\":1796733138574,\"T\":1796733538493}}");
+
+            await restored.Task.WaitAsync(timeout);
+        }
+
         [Test]
         public async Task ValidateConcurrentSpotSubscriptions()
         {

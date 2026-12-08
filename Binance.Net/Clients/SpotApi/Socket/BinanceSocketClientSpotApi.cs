@@ -91,6 +91,8 @@ namespace Binance.Net.Clients.SpotApi
 
             SetDedicatedConnection(ClientOptions.Environment.SpotSocketApiAddress.AppendPath("ws-api/v3"), true);
 
+            AddSystemSubscription(new BinanceShutdownSubscription(_logger));
+
             RiskDataTokenManager = new TokenManager(
                 BinanceExchange.Metadata.Id,
                 loggerFactory,
