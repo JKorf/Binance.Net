@@ -273,6 +273,22 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 13.11.0 - 08 Dec 2026
+    * Updated CryptoExchange.Net to v13.6.0
+    * Added BinanceClientOrderBookFactory and IClientOrderBookFactory DI service
+    * Added Spot Shared API SubscribeToIncrementalOrderBookUpdatesAsync implementation
+    * Added CoinFutures Shared API SubscribeToIncrementalOrderBookUpdatesAsync implementation
+    * Added UsdFutures Shared API SubscribeToIncrementalOrderBookUpdatesAsync implementation
+    * Added TwEquity to UnderlyingType Enum
+    * Added MarketQuoteNotionalLimitAllowed, LimitQuoteNotionalLimitAllowed to BinanceSymbol model
+    * Updated default Shared API order book limits to the max available limit
+    * Updated Spot API GetOrderBookAsync max limit to 7500
+    * Updated xml documentation references
+    * Fixed Shared API ExpiredInMatch order status mapping
+    * Fixed Shared API CoinFutures base asset quantity mapping for various models
+    * Fixed Shared API all ticker subscription not filtering
+    * Fixed Shared API futures trigger orders and TP/SL using the order endpoints instead of the conditional order endpoints
+
 * Version 13.10.0 - 27 Nov 2026
     * Updated CryptoExchange.Net to v13.4.0
     * Added Shared API SubscribeIncrementalOrderBookOptions to Spot API
