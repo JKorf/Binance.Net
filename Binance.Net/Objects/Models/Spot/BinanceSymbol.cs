@@ -116,6 +116,16 @@ namespace Binance.Net.Objects.Models.Spot
         [JsonPropertyName("quoteCommissionPrecision")]
         public int QuoteFeePrecision { get; set; }
         /// <summary>
+        /// ["<c>marketQuoteNotionalLimitAllowed</c>"] Market quote notional limit allowed
+        /// </summary>
+        [JsonPropertyName("marketQuoteNotionalLimitAllowed")]
+        public bool MarketQuoteNotionalLimitAllowed { get; set; }
+        /// <summary>
+        /// ["<c>limitQuoteNotionalLimitAllowed</c>"] Limit quote notional limit allowed
+        /// </summary>
+        [JsonPropertyName("limitQuoteNotionalLimitAllowed")]
+        public bool LimitQuoteNotionalLimitAllowed { get; set; }
+        /// <summary>
         /// ["<c>permissions</c>"] Permissions types
         /// </summary>
         [JsonPropertyName("permissions")]
