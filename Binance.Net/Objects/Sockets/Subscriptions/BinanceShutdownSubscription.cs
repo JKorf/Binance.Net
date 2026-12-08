@@ -12,7 +12,7 @@ namespace Binance.Net.Objects.Sockets.Subscriptions
         /// </summary>
         public BinanceShutdownSubscription(ILogger logger) : base(logger)
         {
-            MessageRouter = MessageRouter.CreateForEvent<BinanceCombinedStream<BinanceStreamEvent>>("!serverShutdown", (connection, _, _, _) => HandleShutdown(connection));
+            MessageRouter = MessageRouter.CreateForEvent<BinanceCombinedStream<BinanceStreamEvent>>("serverShutdown", (connection, _, _, _) => HandleShutdown(connection));
         }
 
         private CallResult HandleShutdown(SocketConnection connection)
