@@ -115,18 +115,33 @@ namespace Binance.Net
                 }
             }
 
-            if (symbolData.MinNotionalFilter != null && outputQuoteQuantity != null)
+            // The MIN_NOTIONAL filter takes precedence. When it's absent the NOTIONAL filter minimum is used instead,
+            // which for market orders only applies when the applyMinToMarket flag is set on the filter.
+            decimal? minNotional = null;
+            var notionalFilterName = "MinNotional";
+            if (symbolData.MinNotionalFilter != null)
             {
-                if (quoteQuantity < symbolData.MinNotionalFilter.MinNotional)
+                minNotional = symbolData.MinNotionalFilter.MinNotional;
+            }
+            else if (symbolData.NotionalFilter != null
+                && (type != SpotOrderType.Market || symbolData.NotionalFilter.ApplyMinToMarketOrders))
+            {
+                minNotional = symbolData.NotionalFilter.MinNotional;
+                notionalFilterName = "Notional";
+            }
+
+            if (minNotional.HasValue && outputQuoteQuantity != null)
+            {
+                if (quoteQuantity < minNotional.Value)
                 {
                     if (tradeRulesBehaviour == TradeRulesBehaviour.ThrowError)
                     {
                         return BinanceTradeRuleResult.CreateFailed("quoteQuantity",
-                            $"Trade rules check failed: MinNotional filter failed. Order value: {quoteQuantity}, minimal order value: {symbolData.MinNotionalFilter.MinNotional}");
+                            $"Trade rules check failed: {notionalFilterName} filter failed. Order value: {quoteQuantity}, minimal order value: {minNotional.Value}");
                     }
 
-                    outputQuoteQuantity = symbolData.MinNotionalFilter.MinNotional;
-                    logger.Log(LogLevel.Information, $"QuoteQuantity adjusted from {quoteQuantity} to {outputQuoteQuantity} based on min notional filter");
+                    outputQuoteQuantity = minNotional.Value;
+                    logger.Log(LogLevel.Information, $"QuoteQuantity adjusted from {quoteQuantity} to {outputQuoteQuantity} based on {notionalFilterName} filter");
                 }
             }
 
@@ -196,27 +211,27 @@ namespace Binance.Net
                 }
             }
 
-            if (symbolData.MinNotionalFilter == null || quantity == null || outputPrice == null)
+            if (!minNotional.HasValue || quantity == null || outputPrice == null)
                 return BinanceTradeRuleResult.CreatePassed(outputQuantity, outputQuoteQuantity, outputPrice, outputStopPrice);
 
             var currentQuantity = outputQuantity ?? quantity.Value;
             var notional = currentQuantity * outputPrice.Value;
-            if (notional < symbolData.MinNotionalFilter.MinNotional)
+            if (notional < minNotional.Value)
             {
                 if (tradeRulesBehaviour == TradeRulesBehaviour.ThrowError)
                 {
                     return BinanceTradeRuleResult.CreateFailed(
                         "quantity",
-                        $"Trade rules check failed: MinNotional filter failed. Order quantity: {notional}, minimal order quantity: {symbolData.MinNotionalFilter.MinNotional}");
+                        $"Trade rules check failed: {notionalFilterName} filter failed. Order quantity: {notional}, minimal order quantity: {minNotional.Value}");
                 }
 
                 if (symbolData.LotSizeFilter == null)
-                    return BinanceTradeRuleResult.CreateFailed("quantity", "Trade rules check failed: MinNotional filter failed. Unable to auto comply because LotSizeFilter not present");
+                    return BinanceTradeRuleResult.CreateFailed("quantity", $"Trade rules check failed: {notionalFilterName} filter failed. Unable to auto comply because LotSizeFilter not present");
 
-                var minQuantity = symbolData.MinNotionalFilter.MinNotional / outputPrice.Value;
+                var minQuantity = minNotional.Value / outputPrice.Value;
                 var stepSize = symbolData.LotSizeFilter!.StepSize;
                 outputQuantity = Floor(minQuantity + (stepSize - minQuantity % stepSize));
-                logger.Log(LogLevel.Information, $"Quantity clamped from {currentQuantity} to {outputQuantity} based on min notional filter");
+                logger.Log(LogLevel.Information, $"Quantity clamped from {currentQuantity} to {outputQuantity} based on {notionalFilterName} filter");
             }
 
             return BinanceTradeRuleResult.CreatePassed(outputQuantity, outputQuoteQuantity, outputPrice, outputStopPrice);
