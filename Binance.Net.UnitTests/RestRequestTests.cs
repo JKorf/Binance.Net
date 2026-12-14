@@ -11,6 +11,10 @@ using Microsoft.Extensions.Options;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
+using System.Net;
+using System.Net.Http;
+using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Binance.Net.UnitTests
@@ -219,7 +223,7 @@ namespace Binance.Net.UnitTests
             await tester.ValidateAsync(client => client.UsdFuturesApi.Account.ModifyPositionMarginAsync("ETHUSDT", 1, Enums.FuturesMarginChangeDirectionType.Add), "ModifyPositionMargin");
             await tester.ValidateAsync(client => client.UsdFuturesApi.Account.GetMarginChangeHistoryAsync("ETHUSDT"), "GetMarginChangeHistory");
             await tester.ValidateAsync(client => client.UsdFuturesApi.Account.GetIncomeHistoryAsync("ETHUSDT"), "GetIncomeHistory");
-            await tester.ValidateAsync(client => client.UsdFuturesApi.Account.GetBracketsAsync("ETHUSDT"), "GetBrackets");
+            await tester.ValidateAsync(client => client.UsdFuturesApi.Account.GetBracketsAsync(), "GetBrackets");
             await tester.ValidateAsync(client => client.UsdFuturesApi.Account.GetPositionAdlQuantileEstimationAsync(), "GetPositionAdlQuantileEstimation");
             await tester.ValidateAsync(client => client.UsdFuturesApi.Account.StartUserStreamAsync(), "StartUserStream", "listenKey");
             await tester.ValidateAsync(client => client.UsdFuturesApi.Account.KeepAliveUserStreamAsync("123"), "KeepAliveUserStream");
@@ -243,6 +247,60 @@ namespace Binance.Net.UnitTests
             await tester.ValidateAsync(client => client.UsdFuturesApi.Account.GetAccountConfigurationAsync(), "GetAccountConfiguration");
             await tester.ValidateAsync(client => client.UsdFuturesApi.Account.GetAccountInfoV2Async(), "GetAccountInfo", ignoreProperties: new List<string> { "bidNotional", "askNotional" });
             await tester.ValidateAsync(client => client.UsdFuturesApi.Account.GetAccountInfoV3Async(), "GetAccountInfoV3");
+        }
+
+        [Test]
+        public async Task GetUsdFuturesBracketsWithSymbol_ParsesSingleObjectResponse()
+        {
+            // When a symbol is sent the server responds with a single object instead of an array
+            const string response = """
+                {
+                    "symbol": "ETHUSDT",
+                    "notionalCoef": 1.50,
+                    "brackets": [
+                        {
+                            "bracket": 1,
+                            "initialLeverage": 75,
+                            "notionalCap": 10000,
+                            "notionalFloor": 0,
+                            "maintMarginRatio": 0.0065,
+                            "cum": 0
+                        }
+                    ]
+                }
+                """;
+
+            var client = new BinanceRestClient(new HttpClient(new StaticResponseHandler(response)), null, Options.Create(new BinanceRestOptions
+            {
+                ApiCredentials = new BinanceCredentials().WithHMAC("123", "456"),
+                AutoTimestamp = false,
+                RateLimiterEnabled = false,
+            }));
+
+            var result = await client.UsdFuturesApi.Account.GetBracketsAsync("ETHUSDT");
+
+            Assert.That(result.Success, Is.True, result.Error?.ToString());
+            Assert.That(result.Data, Has.Length.EqualTo(1));
+            Assert.That(result.Data[0].Symbol, Is.EqualTo("ETHUSDT"));
+            Assert.That(result.Data[0].NotionalCoef, Is.EqualTo(1.5m));
+            Assert.That(result.Data[0].Brackets, Has.Length.EqualTo(1));
+            Assert.That(result.Data[0].Brackets[0].Bracket, Is.EqualTo(1));
+            Assert.That(result.Data[0].Brackets[0].InitialLeverage, Is.EqualTo(75));
+            Assert.That(result.Data[0].Brackets[0].Cap, Is.EqualTo(10000));
+            Assert.That(result.Data[0].Brackets[0].Floor, Is.EqualTo(0));
+            Assert.That(result.Data[0].Brackets[0].MaintenanceMarginRatio, Is.EqualTo(0.0065m));
+            Assert.That(result.Data[0].Brackets[0].MaintAmount, Is.EqualTo(0m));
+        }
+
+        private sealed class StaticResponseHandler(string response) : HttpMessageHandler
+        {
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(response, Encoding.UTF8, "application/json")
+                });
+            }
         }
 
         [Test]
