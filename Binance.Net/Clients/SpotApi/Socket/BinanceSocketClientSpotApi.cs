@@ -27,7 +27,7 @@ namespace Binance.Net.Clients.SpotApi
     internal partial class BinanceSocketClientSpotApi : SocketApiClient<BinanceEnvironment, BinanceAuthenticationProvider, BinanceCredentials>, IBinanceSocketClientSpotApi
     {
         #region fields
-        private readonly BinanceSocketClientSpotSharedApi _sharedApi;
+        private readonly Lazy<BinanceSocketClientSpotSharedApi> _sharedApi;
 
         /// <inheritdoc />
         public new BinanceSocketOptions ClientOptions => (BinanceSocketOptions)base.ClientOptions;
@@ -76,7 +76,7 @@ namespace Binance.Net.Clients.SpotApi
             base(loggerFactory, BinanceExchange.Metadata.Id,options.Environment.SpotSocketStreamAddress, options, options.SpotOptions)
         {
             _loggerFactory = loggerFactory;
-            _sharedApi = new BinanceSocketClientSpotSharedApi(this);
+            _sharedApi = new(() => new BinanceSocketClientSpotSharedApi(this));
 
             Account = new BinanceSocketClientSpotApiAccount(_logger, this);
             ExchangeData = new BinanceSocketClientSpotApiExchangeData(_logger, this);
@@ -112,8 +112,8 @@ namespace Binance.Net.Clients.SpotApi
         }
         #endregion
 
-        public IBinanceSocketClientSpotApiShared SharedClient => _sharedApi;
-        public IBinanceSocketClientSpotSharedApi SharedApi => _sharedApi;
+        public IBinanceSocketClientSpotApiShared SharedClient => _sharedApi.Value;
+        public IBinanceSocketClientSpotSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)

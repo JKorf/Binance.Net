@@ -34,7 +34,7 @@ namespace Binance.Net.Clients.UsdFuturesApi
 
         #region fields
 
-        private readonly BinanceSocketClientUsdFuturesSharedApi _sharedApi;
+        private readonly Lazy<BinanceSocketClientUsdFuturesSharedApi> _sharedApi;
 
         internal BinanceFuturesUsdtExchangeInfo? _exchangeInfo;
         internal DateTime? _lastExchangeInfoUpdate;
@@ -84,7 +84,7 @@ namespace Binance.Net.Clients.UsdFuturesApi
             ExchangeData = new BinanceSocketClientUsdFuturesApiExchangeData(_logger, this);
             Trading = new BinanceSocketClientUsdFuturesApiTrading(_logger, this);
 
-            _sharedApi = new BinanceSocketClientUsdFuturesSharedApi(this);
+            _sharedApi = new(() => new BinanceSocketClientUsdFuturesSharedApi(this));
 
             // When sending more than 4000 bytes the server responds very delayed (somehow connected to the websocket keep alive interval on framework level)
             // See https://dev.binance.vision/t/socket-live-subscribing-server-delay/9645/2
@@ -115,8 +115,8 @@ namespace Binance.Net.Clients.UsdFuturesApi
         public override ISocketMessageHandler CreateMessageConverter(WebSocketMessageType type) => new BinanceSocketUsdFuturesMessageHandler();
 
         protected override IMessageSerializer CreateSerializer() => new SystemTextJsonMessageSerializer(SerializerOptions.WithConverters(BinanceExchange._serializerContext));
-        public IBinanceSocketClientUsdFuturesApiShared SharedClient => _sharedApi;
-        public IBinanceSocketClientUsdFuturesSharedApi SharedApi => _sharedApi;
+        public IBinanceSocketClientUsdFuturesApiShared SharedClient => _sharedApi.Value;
+        public IBinanceSocketClientUsdFuturesSharedApi SharedApi => _sharedApi.Value;
 
         public override void SetApiCredentials(BinanceCredentials credentials)
         {
