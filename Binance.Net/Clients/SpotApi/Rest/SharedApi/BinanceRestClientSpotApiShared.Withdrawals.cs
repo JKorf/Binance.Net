@@ -134,7 +134,7 @@ namespace Binance.Net.Clients.SpotApi
             if (x == WithdrawalStatus.Completed)
                 return SharedTransferStatus.Completed;
 
-            if (x == WithdrawalStatus.AwaitingApproval || x == WithdrawalStatus.EmailSend || x == WithdrawalStatus.Processing)
+            if (x == WithdrawalStatus.AwaitingApproval || x == WithdrawalStatus.EmailSend || x == WithdrawalStatus.Processing || x == WithdrawalStatus.PendingTopup)
                 return SharedTransferStatus.InProgress;
 
             return SharedTransferStatus.Unknown;
