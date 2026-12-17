@@ -273,6 +273,13 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 13.12.0 - 17 Dec 2026
+    * Updated CryptoExchange.Net to v13.9.0
+    * Updated Shared API implementations to Lazy to reduce overhead when not used
+    * Added handling of the serverShutdown websocket event in Spot API
+    * AddedPendingTopup value to WithdrawalStatus enum
+    * Fixed ValidateTradeRules ignoring NOTIONAL symbol filters on Spot orders
+
 * Version 13.11.0 - 08 Dec 2026
     * Updated CryptoExchange.Net to v13.6.0
     * Added BinanceClientOrderBookFactory and IClientOrderBookFactory DI service
