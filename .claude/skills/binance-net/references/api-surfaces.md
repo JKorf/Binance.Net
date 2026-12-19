@@ -171,7 +171,7 @@ Margin endpoints are under `SpotApi.Account` and `SpotApi.Trading`, not under a 
 
 Spot user data uses `socketClient.SpotApi.Account.SubscribeToUserDataUpdatesAsync(...)` with socket credentials and callback arguments; it connects through the spot WebSocket API. Do not apply an old spot listen-key recipe to this overload.
 
-USD-M and COIN-M account subscriptions have overloads that obtain and renew a listen key automatically when credentials are configured, and overloads accepting an externally managed key. Manage externally supplied keys through the corresponding REST account API's start/keep-alive/stop methods. Margin subscriptions use margin-specific methods and listen tokens; inspect the selected overload. Unsubscribe through the concrete socket client in all cases.
+USD-M and COIN-M account subscriptions have overloads that obtain and renew a listen key automatically when credentials are configured, and overloads accepting an externally managed key. Manage externally supplied keys through the corresponding REST account API's start/keep-alive/stop methods. Margin subscriptions use `SubscribeToMarginUserDataUpdatesAsync(...)` with the same two kinds of overload; its keep-alive and stop methods act on the account's current key and take no key argument. Unsubscribe through the concrete socket client in all cases.
 
 Native socket account/trading requests return `QueryResult<BinanceResponse<T>>` where declared. Check outer success before unwrapping `Data`; this is distinct from subscription results.
 

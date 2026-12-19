@@ -917,26 +917,12 @@ namespace Binance.Net.Clients.SpotApi
         }
         #endregion
 
-        #region Get Margin User Listen Token
-        /// <inheritdoc />
-        public async Task<HttpResult<BinanceListenToken>> GetMarginUserListenTokenAsync(string? symbol = null, TimeSpan? validity = null, CancellationToken ct = default)
-        {
-            var parameters = new Parameters(BinanceExchange._parameterSerializationSettings);
-            parameters.Add("symbol", symbol);
-            parameters.Add("isIsolated", symbol != null ? "true" : null);
-            parameters.Add("validity", validity == null ? null : Math.Round(validity.Value.TotalMilliseconds));
-            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "sapi/v1/userListenToken", BinanceExchange.RateLimiter.SpotRestUid, 1);
-            return await _baseClient.SendAsync<BinanceListenToken>(request, parameters, ct).ConfigureAwait(false);
-        }
-
-        #endregion
-
-        #region Create a Risk Data ListenKey
+        #region Margin User Data Stream (v2) ListenKey
 
         /// <inheritdoc />
-        public async Task<HttpResult<string>> StartRiskDataUserStreamAsync(CancellationToken ct = default)
+        public async Task<HttpResult<string>> StartMarginUserDataStreamAsync(CancellationToken ct = default)
         {
-            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "sapi/v1/margin/listen-key", BinanceExchange.RateLimiter.SpotRestUid, 3000);
+            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "sapi/v2/margin/listen-key", BinanceExchange.RateLimiter.SpotRestIp, 1);
             var result = await _baseClient.SendAsync<BinanceListenKey>(request, null, ct).ConfigureAwait(false);
             if (!result.Success)
                 return HttpResult.Fail<string>(result);
@@ -944,39 +930,18 @@ namespace Binance.Net.Clients.SpotApi
             return HttpResult.Ok(result, result.Data.ListenKey!);
         }
 
-        #endregion
-
-        #region Ping/Keep-alive a Risk Data ListenKey
-
         /// <inheritdoc />
-        public async Task<HttpResult> KeepAliveRiskDataUserStreamAsync(string listenKey, CancellationToken ct = default)
+        public async Task<HttpResult> KeepAliveMarginUserDataStreamAsync(CancellationToken ct = default)
         {
-            listenKey.ValidateNotNull(nameof(listenKey));
-
-            var parameters = new Parameters(BinanceExchange._parameterSerializationSettings)
-            {
-                { "listenKey", listenKey },
-            };
-
-            var request = _definitions.GetOrCreate(HttpMethod.Put, _baseClient.BaseAddress, "sapi/v1/margin/listen-key", BinanceExchange.RateLimiter.SpotRestUid, 3000);
-            return await _baseClient.SendAsync(request, parameters, ct).ConfigureAwait(false);
+            var request = _definitions.GetOrCreate(HttpMethod.Put, _baseClient.BaseAddress, "sapi/v2/margin/listen-key", BinanceExchange.RateLimiter.SpotRestIp, 1);
+            return await _baseClient.SendAsync(request, null, ct).ConfigureAwait(false);
         }
 
-        #endregion
-
-        #region Invalidate a Risk Data ListenKey
-
         /// <inheritdoc />
-        public async Task<HttpResult> StopRiskDataUserStreamAsync(string listenKey, CancellationToken ct = default)
+        public async Task<HttpResult> StopMarginUserDataStreamAsync(CancellationToken ct = default)
         {
-            listenKey.ValidateNotNull(nameof(listenKey));
-            var parameters = new Parameters(BinanceExchange._parameterSerializationSettings)
-            {
-                { "listenKey", listenKey }
-            };
-
-            var request = _definitions.GetOrCreate(HttpMethod.Delete, _baseClient.BaseAddress, "sapi/v1/margin/listen-key", BinanceExchange.RateLimiter.SpotRestUid, 3000);
-            return await _baseClient.SendAsync(request, parameters, ct).ConfigureAwait(false);
+            var request = _definitions.GetOrCreate(HttpMethod.Delete, _baseClient.BaseAddress, "sapi/v2/margin/listen-key", BinanceExchange.RateLimiter.SpotRestIp, 1);
+            return await _baseClient.SendAsync(request, null, ct).ConfigureAwait(false);
         }
 
         #endregion

@@ -144,8 +144,8 @@ namespace Binance.Net.UnitTests
             await tester.ValidateAsync<BinanceStreamPositionsUpdate>((client, handler) => client.SpotApi.Account.SubscribeToUserDataUpdatesAsync(onAccountPositionMessage: handler), "AccountPosition", nestedJsonProperty: "event");
             await tester.ValidateAsync<BinanceStreamBalanceUpdate>((client, handler) => client.SpotApi.Account.SubscribeToUserDataUpdatesAsync(onAccountBalanceUpdate: handler), "Balance", nestedJsonProperty: "event");
 
-            await tester.ValidateAsync<BinanceMarginCallUpdate>((client, handler) => client.SpotApi.Account.SubscribeToUserRiskDataUpdatesAsync("123", onMarginCallUpdate: handler), "MarginCall");
-            await tester.ValidateAsync<BinanceLiabilityUpdate>((client, handler) => client.SpotApi.Account.SubscribeToUserRiskDataUpdatesAsync("123", onLiabilityUpdate: handler), "Liability");
+            await tester.ValidateAsync<BinanceMarginCallUpdate>((client, handler) => client.SpotApi.Account.SubscribeToMarginUserDataUpdatesAsync("123", onMarginLevelChange: handler), "MarginLevelChange");
+            await tester.ValidateAsync<BinanceLiabilityUpdate>((client, handler) => client.SpotApi.Account.SubscribeToMarginUserDataUpdatesAsync("123", onLiabilityChange: handler), "LiabilityChange");
         }
 
         [Test]

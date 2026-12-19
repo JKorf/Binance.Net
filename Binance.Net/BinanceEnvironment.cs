@@ -23,9 +23,9 @@ namespace Binance.Net
         public string SpotSocketApiAddress { get; }
 
         /// <summary>
-        /// Risk data Socket API address
+        /// Margin user data stream (v2) socket address, null when the environment has no margin API
         /// </summary>
-        public string? RiskDataSocketAddress { get; }
+        public string? MarginUserDataStreamAddress { get; }
 
         /// <summary>
         /// Usd futures Rest address
@@ -85,7 +85,7 @@ namespace Binance.Net
             string spotRestAddress,
             string spotSocketStreamAddress,
             string spotSocketApiAddress,
-            string? riskDataSocketAddress,
+            string? marginUserDataStreamAddress,
             string? usdFuturesRestAddress,
             string? usdFuturesSocketAddress,
             string? usdFuturesSocketApiAddress,
@@ -97,7 +97,7 @@ namespace Binance.Net
             SpotRestAddress = spotRestAddress;
             SpotSocketStreamAddress = spotSocketStreamAddress;
             SpotSocketApiAddress = spotSocketApiAddress;
-            RiskDataSocketAddress = riskDataSocketAddress;
+            MarginUserDataStreamAddress = marginUserDataStreamAddress;
             UsdFuturesRestAddress = usdFuturesRestAddress;
             UsdFuturesSocketAddress = usdFuturesSocketAddress;
             UsdFuturesSocketApiAddress = usdFuturesSocketApiAddress;
@@ -120,7 +120,7 @@ namespace Binance.Net
                                      BinanceApiAddresses.Default.RestClientAddress,
                                      BinanceApiAddresses.Default.SocketClientStreamAddress,
                                      BinanceApiAddresses.Default.SocketClientApiAddress,
-                                     BinanceApiAddresses.Default.RiskDataSocketClientAddress,
+                                     BinanceApiAddresses.Default.MarginUserDataStreamClientAddress,
                                      BinanceApiAddresses.Default.UsdFuturesRestClientAddress,
                                      BinanceApiAddresses.Default.UsdFuturesSocketClientAddress,
                                      BinanceApiAddresses.Default.UsdFuturesSocketApiClientAddress,
@@ -136,7 +136,7 @@ namespace Binance.Net
                                      BinanceApiAddresses.TestNet.RestClientAddress,
                                      BinanceApiAddresses.TestNet.SocketClientStreamAddress,
                                      BinanceApiAddresses.TestNet.SocketClientApiAddress,
-                                     BinanceApiAddresses.TestNet.RiskDataSocketClientAddress,
+                                     BinanceApiAddresses.TestNet.MarginUserDataStreamClientAddress,
                                      BinanceApiAddresses.TestNet.UsdFuturesRestClientAddress,
                                      BinanceApiAddresses.TestNet.UsdFuturesSocketClientAddress,
                                      BinanceApiAddresses.TestNet.UsdFuturesSocketApiClientAddress,
@@ -152,7 +152,7 @@ namespace Binance.Net
                                    BinanceApiAddresses.Demo.RestClientAddress,
                                    BinanceApiAddresses.Demo.SocketClientStreamAddress,
                                    BinanceApiAddresses.Demo.SocketClientApiAddress,
-                                   BinanceApiAddresses.Demo.RiskDataSocketClientAddress,
+                                   BinanceApiAddresses.Demo.MarginUserDataStreamClientAddress,
                                    BinanceApiAddresses.Demo.UsdFuturesRestClientAddress,
                                    BinanceApiAddresses.Demo.UsdFuturesSocketClientAddress,
                                    BinanceApiAddresses.Demo.UsdFuturesSocketApiClientAddress,
@@ -184,13 +184,13 @@ namespace Binance.Net
                         string spotRestAddress,
                         string spotSocketStreamsAddress,
                         string spotSocketApiAddress,
-                        string? riskDataSocketAddress,
+                        string? marginUserDataStreamAddress,
                         string? usdFuturesRestAddress,
                         string? usdFuturesSocketAddress,
                         string? usdFuturesSocketApiAddress,
                         string? coinFuturesRestAddress,
                         string? coinFuturesSocketAddress,
                         string? coinFuturesSocketApiAddress)
-            => new BinanceEnvironment(name, spotRestAddress, spotSocketStreamsAddress, spotSocketApiAddress, riskDataSocketAddress, usdFuturesRestAddress, usdFuturesSocketAddress, usdFuturesSocketApiAddress, coinFuturesRestAddress, coinFuturesSocketAddress, coinFuturesSocketApiAddress);
+            => new BinanceEnvironment(name, spotRestAddress, spotSocketStreamsAddress, spotSocketApiAddress, marginUserDataStreamAddress, usdFuturesRestAddress, usdFuturesSocketAddress, usdFuturesSocketApiAddress, coinFuturesRestAddress, coinFuturesSocketAddress, coinFuturesSocketApiAddress);
     }
 }
