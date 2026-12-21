@@ -5,7 +5,6 @@ using Binance.Net.Objects.Models.Futures;
 using Binance.Net.Objects.Models.Futures.Socket;
 using Binance.Net.Objects.Models.General.Affiliate;
 using Binance.Net.Objects.Models.Spot;
-using Binance.Net.Objects.Models.Spot.Blvt;
 using Binance.Net.Objects.Models.Spot.Convert;
 using Binance.Net.Objects.Models.Spot.CopyTrading;
 using Binance.Net.Objects.Models.Spot.GiftCard;
@@ -182,7 +181,6 @@ namespace Binance.Net.Converters
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceEventOrderBook>))]
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceStreamTick>))]
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceStreamTick[]>))]
-    [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceBlvtInfoUpdate>))]
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceFuturesUsdtStreamMarkPrice>))]
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceFuturesUsdtStreamMarkPrice[]>))]
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceStreamContinuousKlineData>))]
@@ -465,7 +463,6 @@ namespace Binance.Net.Converters
     [JsonSerializable(typeof(Objects.Models.Spot.AutoInvest.BinanceAutoInvestTargetAssets[]))]
     [JsonSerializable(typeof(Objects.Models.Spot.AutoInvest.BinanceAutoInvestTradeResult[]))]
     
-    [JsonSerializable(typeof(Objects.Models.Spot.Blvt.BinanceBlvtInfoUpdate[]))]
     [JsonSerializable(typeof(Objects.Models.Spot.Blvt.BinanceBlvtKline[]))]
     
     [JsonSerializable(typeof(Objects.Models.Spot.Convert.BinanceConvertAssetPair[]))]
@@ -515,8 +512,6 @@ namespace Binance.Net.Converters
     [JsonSerializable(typeof(Objects.Models.Spot.Margin.BinanceMarginAsset[]))]
     [JsonSerializable(typeof(Objects.Models.Spot.Margin.BinanceMarginDelistSchedule[]))]
     [JsonSerializable(typeof(Objects.Models.Spot.Margin.BinanceMarginRestrictedAssets))]
-    [JsonSerializable(typeof(Objects.Models.Spot.Margin.BinanceMarginDustAsset[]))]
-    [JsonSerializable(typeof(Objects.Models.Spot.Margin.BinanceMarginDustTransfer[]))]
     [JsonSerializable(typeof(Objects.Models.Spot.Margin.BinanceMarginLevel[]))]
     [JsonSerializable(typeof(Objects.Models.Spot.Margin.BinanceMarginOrderOcoList[]))]
     [JsonSerializable(typeof(Objects.Models.Spot.Margin.BinanceMarginPair[]))]
