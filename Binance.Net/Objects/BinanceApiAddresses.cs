@@ -18,9 +18,9 @@
         /// </summary>
         public string SocketClientApiAddress { get; set; } = string.Empty;
         /// <summary>
-        /// The address used by the BinanceSocketClient for connecting to the margin Risk Data streams
+        /// The address used by the BinanceSocketClient for connecting to the margin user data stream (v2), null when the environment has no margin API
         /// </summary>
-        public string? RiskDataSocketClientAddress { get; set; }
+        public string? MarginUserDataStreamClientAddress { get; set; }
         /// <summary>
         /// The address used by the BinanceClient for the USD futures API
         /// </summary>
@@ -55,7 +55,7 @@
             RestClientAddress = "https://api.binance.com",
             SocketClientStreamAddress = "wss://stream.binance.com:9443/",
             SocketClientApiAddress = "wss://ws-api.binance.com:443/",
-            RiskDataSocketClientAddress = "wss://margin-stream.binance.com/",
+            MarginUserDataStreamClientAddress = "wss://fstream.binance.com/",
             UsdFuturesRestClientAddress = "https://fapi.binance.com",
             UsdFuturesSocketClientAddress = "wss://fstream.binance.com/",
             UsdFuturesSocketApiClientAddress = "wss://ws-fapi.binance.com/",
@@ -88,7 +88,6 @@
             RestClientAddress = "https://demo-api.binance.com",
             SocketClientStreamAddress = "wss://demo-stream.binance.com/",
             SocketClientApiAddress = "wss://demo-ws-api.binance.com/",
-            RiskDataSocketClientAddress = "wss://demo-margin-stream.binance.com/",
             UsdFuturesRestClientAddress = "https://demo-fapi.binance.com",
             UsdFuturesSocketClientAddress = "wss://demo-fstream.binance.com/",
             UsdFuturesSocketApiClientAddress = null, // wsapi is not yet supported for demo futures

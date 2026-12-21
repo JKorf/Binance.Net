@@ -157,8 +157,6 @@ namespace Binance.Net.Converters
     [JsonSerializable(typeof(Objects.Models.BinanceWebsocketApiWrapper<BinanceStreamEvent>))]
     [JsonSerializable(typeof(Objects.Models.BinanceWebsocketApiWrapper<BinanceStreamBalanceLockUpdate>))]
 
-    [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceMarginCallUpdate>))]
-    [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceLiabilityUpdate>))]
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceFuturesStreamCoinKlineData>))]
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceFuturesStreamIndexPrice>))]
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceFuturesCoinStreamMarkPrice>))]
@@ -203,6 +201,9 @@ namespace Binance.Net.Converters
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceStreamOrderUpdate>))]
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceStreamOrderList>))]
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceStreamBalanceLockUpdate>))]
+    [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceMarginCallUpdate>))]
+    [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceLiabilityUpdate>))]
+    [JsonSerializable(typeof(BinanceLiabilityUpdateAsset[]))]
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceFuturesStreamTradeUpdate>))]
     [JsonSerializable(typeof(Objects.Models.BinanceCombinedStream<BinanceConditionOrderTriggerRejectUpdate>))]
     [JsonSerializable(typeof(Objects.Models.BinanceOrderBase[]))]
@@ -675,7 +676,6 @@ namespace Binance.Net.Converters
     [JsonSerializable(typeof(BinanceListRecords<BinanceNftWithdraw>))]
     [JsonSerializable(typeof(BinanceListRecords<BinanceNftTransaction>))]
     [JsonSerializable(typeof(BinanceListRecords<BinanceNftAsset>))]
-    [JsonSerializable(typeof(BinanceListenToken))]
     internal partial class BinanceSourceGenerationContext : JsonSerializerContext
     {
     }

@@ -801,22 +801,6 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         Task<HttpResult<BinanceCurrentRateLimit[]>> GetMarginOrderRateLimitStatusAsync(int? receiveWindow = null, CancellationToken ct = default);
 
         /// <summary>
-        /// Creates a listenToken for subscribing to the cross margin user data stream.
-        /// The token is valid for up to 24 hours.
-        /// <para>
-        /// Docs:<br />
-        /// <a href="https://developers.binance.com/en/docs/products/margin-trading/listen-token-data-stream#http-request--post-sapiv1userlistentoken" /><br />
-        /// Endpoint:<br />
-        /// POST /sapi/v1/userDataStream
-        /// </para>
-        /// </summary>
-        /// <param name="symbol">["<c>symbol</c>"] Symbol for isolated margin, null for cross margin</param>
-        /// <param name="validity">["<c>validity</c>"] Validity of the token, max 24 hours</param>
-        /// <param name="ct">Cancellation token</param>
-        /// <returns>ListenToken and expiration time</returns>
-        Task<HttpResult<BinanceListenToken>> GetMarginUserListenTokenAsync(string? symbol = null, TimeSpan? validity = null, CancellationToken ct = default);
-
-        /// <summary>
         /// Gets the trading status for the current account
         /// <para>
         /// Docs:<br />
@@ -1103,45 +1087,45 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         Task<HttpResult<BinanceCommissions>> GetCommissionRatesAsync(string symbol, int? receiveWindow = null, CancellationToken ct = default);
 
         /// <summary>
-        /// Starts a risk data user stream by requesting a listen key. The stream closes after 60 minutes unless keep-alive requests are sent.
+        /// Starts a margin user data stream (v2) by requesting a listen key, for wss://fstream.binance.com/private/ws/&lt;listenKey&gt;.
+        /// The stream carries the cross margin order, account position and balance updates as well as the margin level and liability changes.
+        /// The listen key is valid for 60 minutes unless keep-alive requests are sent.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#start-user-data-stream" /><br />
+        /// <a href="https://developers.binance.com/docs/margin_trading/risk-data-stream" /><br />
         /// Endpoint:<br />
-        /// POST /sapi/v1/margin/listen-key
+        /// POST /sapi/v2/margin/listen-key
         /// </para>
         /// </summary>
         /// <param name="ct">Cancellation token</param>
         /// <returns>Listen key</returns>
-        Task<HttpResult<string>> StartRiskDataUserStreamAsync(CancellationToken ct = default);
+        Task<HttpResult<string>> StartMarginUserDataStreamAsync(CancellationToken ct = default);
 
         /// <summary>
-        /// Sends a keep-alive for the current risk data user stream listen key. The stream auto-closes after 60 minutes if no keep-alive is sent.
+        /// Sends a keep-alive for the margin user data stream (v2) listen key, extending its validity by 60 minutes.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#keepalive-user-data-stream" /><br />
+        /// <a href="https://developers.binance.com/docs/margin_trading/risk-data-stream" /><br />
         /// Endpoint:<br />
-        /// PUT /sapi/v1/margin/listen-key
+        /// PUT /sapi/v2/margin/listen-key
         /// </para>
         /// </summary>
-        /// <param name="listenKey">["<c>listenKey</c>"] The listen key to keep alive</param>
         /// <param name="ct">Cancellation token</param>
         /// <returns>A successful response</returns>
-        Task<HttpResult> KeepAliveRiskDataUserStreamAsync(string listenKey, CancellationToken ct = default);
+        Task<HttpResult> KeepAliveMarginUserDataStreamAsync(CancellationToken ct = default);
 
         /// <summary>
-        /// Stops the current user stream
+        /// Closes the margin user data stream (v2). The stream then sends an eventStreamTerminated event.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#close-user-data-stream" /><br />
+        /// <a href="https://developers.binance.com/docs/margin_trading/risk-data-stream" /><br />
         /// Endpoint:<br />
-        /// DELETE /sapi/v1/margin/listen-key
+        /// DELETE /sapi/v2/margin/listen-key
         /// </para>
         /// </summary>
-        /// <param name="listenKey">["<c>listenKey</c>"] The listen key to stop</param>
         /// <param name="ct">Cancellation token</param>
         /// <returns>A successful response</returns>
-        Task<HttpResult> StopRiskDataUserStreamAsync(string listenKey, CancellationToken ct = default);
+        Task<HttpResult> StopMarginUserDataStreamAsync(CancellationToken ct = default);
 
         /// <summary>
         /// Submit a withdraw request with questionnaire required for certain regions
