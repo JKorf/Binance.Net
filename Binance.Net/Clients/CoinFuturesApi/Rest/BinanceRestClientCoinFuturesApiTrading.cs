@@ -4,6 +4,7 @@ using Binance.Net.Objects.Models;
 using Binance.Net.Objects.Models.Futures;
 using Binance.Net.Objects.Models.Futures.AlgoOrders;
 using CryptoExchange.Net.Objects.Errors;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 
 namespace Binance.Net.Clients.CoinFuturesApi
@@ -171,11 +172,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
                 i++;
             }
 
-#pragma warning disable IL2026 // Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code
-#pragma warning disable IL3050 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
-            parameters.Add("batchOrders", JsonSerializer.Serialize(parameterOrders, SerializerOptions.WithConverters(BinanceExchange._serializerContext)));
-#pragma warning restore IL3050 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
-#pragma warning restore IL2026 // Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code
+            parameters.Add("batchOrders", JsonSerializer.Serialize(parameterOrders, SerializerOptions.WithConverters(BinanceExchange._serializerContext).GetTypeInfo<Parameters[]>()));
             parameters.AddOptionalParameter("recvWindow", receiveWindow?.ToString(CultureInfo.InvariantCulture) ?? _baseClient.ClientOptions.ReceiveWindow.TotalMilliseconds.ToString(CultureInfo.InvariantCulture));
 
             var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "dapi/v1/batchOrders", BinanceExchange.RateLimiter.FuturesRest, 5, true);
