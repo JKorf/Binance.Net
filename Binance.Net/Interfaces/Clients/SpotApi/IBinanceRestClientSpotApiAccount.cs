@@ -549,7 +549,7 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
         /// GET /sapi/v1/margin/transfer
         /// </para>
         /// </summary>
-        /// <param name="direction">["<c>direction</c>"] The transfer direction to retrieve</param>
+        /// <param name="direction">["<c>type</c>"] The transfer direction to retrieve</param>
         /// <param name="page">["<c>current</c>"] Results page</param>
         /// <param name="startTime">["<c>startTime</c>"] Filter by start time from</param>
         /// <param name="endTime">["<c>endTime</c>"] Filter by end time from</param>

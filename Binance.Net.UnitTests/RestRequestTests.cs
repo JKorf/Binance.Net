@@ -11,6 +11,9 @@ using Microsoft.Extensions.Options;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
+using System.Net;
+using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Binance.Net.UnitTests
@@ -18,6 +21,41 @@ namespace Binance.Net.UnitTests
     [TestFixture]
     public class RestRequestTests
     {
+        [TestCase(TransferDirection.RollIn, "ROLL_IN")]
+        [TestCase(TransferDirection.RollOut, "ROLL_OUT")]
+        public async Task GetMarginTransferHistory_Should_SendDirectionAsTypeParameter(TransferDirection direction, string expectedType)
+        {
+            var handler = new RequestCaptureHandler();
+            using var httpClient = new HttpClient(handler);
+            var client = new BinanceRestClient(httpClient, null, Options.Create(new BinanceRestOptions
+            {
+                ApiCredentials = new BinanceCredentials().WithHMAC("123", "456"),
+                AutoTimestamp = false,
+                RateLimiterEnabled = false,
+            }));
+
+            var result = await client.SpotApi.Account.GetMarginTransferHistoryAsync(direction);
+
+            Assert.That(result.Success, Is.True, result.Error?.ToString());
+            var parameters = handler.RequestUri.Query.TrimStart('?').Split('&');
+            Assert.That(parameters, Does.Contain("type=" + expectedType));
+            Assert.That(parameters, Has.None.StartsWith("direction="));
+        }
+
+        private class RequestCaptureHandler : HttpMessageHandler
+        {
+            public Uri RequestUri { get; private set; }
+
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            {
+                RequestUri = request.RequestUri;
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent("{\"rows\":[],\"total\":0}")
+                });
+            }
+        }
+
         [Test]
         public async Task ValidateSpotAccountCalls()
         {

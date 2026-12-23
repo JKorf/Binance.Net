@@ -595,7 +595,7 @@ namespace Binance.Net.Clients.SpotApi
             limit?.ValidateIntBetween(nameof(limit), 1, 100);
 
             var parameters = new Parameters(BinanceExchange._parameterSerializationSettings);
-            parameters.Add("direction", direction);
+            parameters.Add("type", direction);
             parameters.AddOptionalParameter("isolatedSymbol", isolatedSymbol);
             parameters.AddOptionalParameter("size", limit?.ToString(CultureInfo.InvariantCulture));
             parameters.AddOptionalParameter("current", page?.ToString(CultureInfo.InvariantCulture));
