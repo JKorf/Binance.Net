@@ -6,6 +6,7 @@ using Binance.Net.Objects.Models.Futures.AlgoOrders;
 using CryptoExchange.Net.Objects.Errors;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Binance.Net.Clients.CoinFuturesApi
 {
@@ -172,7 +173,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
                 i++;
             }
 
-            parameters.Add("batchOrders", JsonSerializer.Serialize(parameterOrders, SerializerOptions.WithConverters(BinanceExchange._serializerContext).GetTypeInfo<Parameters[]>()));
+            parameters.Add("batchOrders", JsonSerializer.Serialize(parameterOrders, (JsonTypeInfo<Parameters[]>)SerializerOptions.WithConverters(BinanceExchange._serializerContext).GetTypeInfo(typeof(Parameters[]))));
             parameters.AddOptionalParameter("recvWindow", receiveWindow?.ToString(CultureInfo.InvariantCulture) ?? _baseClient.ClientOptions.ReceiveWindow.TotalMilliseconds.ToString(CultureInfo.InvariantCulture));
 
             var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "dapi/v1/batchOrders", BinanceExchange.RateLimiter.FuturesRest, 5, true);

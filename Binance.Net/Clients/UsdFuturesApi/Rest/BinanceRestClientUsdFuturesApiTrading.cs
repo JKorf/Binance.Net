@@ -6,6 +6,7 @@ using Binance.Net.Objects.Models.Futures.AlgoOrders;
 using CryptoExchange.Net.Objects.Errors;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Binance.Net.Clients.UsdFuturesApi
 {
@@ -170,7 +171,7 @@ namespace Binance.Net.Clients.UsdFuturesApi
                 i++;
             }
 
-            parameters.Add("batchOrders", JsonSerializer.Serialize(parameterOrders, SerializerOptions.WithConverters(BinanceExchange._serializerContext).GetTypeInfo<List<Parameters>>()));
+            parameters.Add("batchOrders", JsonSerializer.Serialize(parameterOrders, (JsonTypeInfo<List<Parameters>>)SerializerOptions.WithConverters(BinanceExchange._serializerContext).GetTypeInfo(typeof(List<Parameters>))));
             parameters.AddOptionalParameter("recvWindow", receiveWindow?.ToString(CultureInfo.InvariantCulture) ?? _baseClient.ClientOptions.ReceiveWindow.TotalMilliseconds.ToString(CultureInfo.InvariantCulture));
 
             var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "fapi/v1/batchOrders", BinanceExchange.RateLimiter.FuturesRest, 5, true);
@@ -388,7 +389,7 @@ namespace Binance.Net.Clients.UsdFuturesApi
                 i++;
             }
 
-            parameters.Add("batchOrders", JsonSerializer.Serialize(parameterOrders, SerializerOptions.WithConverters(BinanceExchange._serializerContext).GetTypeInfo<List<Parameters>>()));
+            parameters.Add("batchOrders", JsonSerializer.Serialize(parameterOrders, (JsonTypeInfo<List<Parameters>>)SerializerOptions.WithConverters(BinanceExchange._serializerContext).GetTypeInfo(typeof(List<Parameters>))));
             parameters.AddOptionalParameter("recvWindow", receiveWindow?.ToString(CultureInfo.InvariantCulture) ?? _baseClient.ClientOptions.ReceiveWindow.TotalMilliseconds.ToString(CultureInfo.InvariantCulture));
 
             var request = _definitions.GetOrCreate(HttpMethod.Put, _baseClient.BaseAddress, "fapi/v1/batchOrders", BinanceExchange.RateLimiter.FuturesRest, 5, true);

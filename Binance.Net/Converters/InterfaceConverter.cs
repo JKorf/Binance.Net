@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Binance.Net.Converters
 {
@@ -8,12 +9,12 @@ namespace Binance.Net.Converters
 
         public override TInterface? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
-            return (TImp)JsonSerializer.Deserialize(ref reader, options.GetTypeInfo<TImp>())!;
+            return (TImp)JsonSerializer.Deserialize(ref reader, (JsonTypeInfo<TImp>)options.GetTypeInfo(typeof(TImp)))!;
         }
 
         public override void Write(Utf8JsonWriter writer, TInterface value, JsonSerializerOptions options)
         {
-            JsonSerializer.Serialize(writer, value, options.GetTypeInfo<TImp>());
+            JsonSerializer.Serialize(writer, value, (JsonTypeInfo<TImp>)options.GetTypeInfo(typeof(TImp)));
         }
     }
 }
