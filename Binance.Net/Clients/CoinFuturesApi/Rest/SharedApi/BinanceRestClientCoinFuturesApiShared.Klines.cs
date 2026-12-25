@@ -14,18 +14,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
     {
         #region Get Klines
 
-        public GetKlinesOptions GetKlinesOptions { get; } = new GetKlinesOptions(_exchangeName, false, true, true, 1500, false,
-                SharedKlineInterval.OneMinute,
-                SharedKlineInterval.FiveMinutes,
-                SharedKlineInterval.FifteenMinutes,
-                SharedKlineInterval.ThirtyMinutes,
-                SharedKlineInterval.OneHour,
-                SharedKlineInterval.SixHours,
-                SharedKlineInterval.TwelveHours,
-                SharedKlineInterval.OneDay,
-                SharedKlineInterval.OneWeek,
-                SharedKlineInterval.OneMonth
-            );
+        public GetKlinesOptions GetKlinesOptions { get; } = new GetKlinesOptions(_exchangeName, false, true, true, 1500, false);
 
         async Task<IExchangeCallResult<SharedKline[]>> IGetKlines.GetKlinesAsync(GetKlinesRequest request, PageRequest? pageRequest, CancellationToken ct)
             => await GetKlinesAsync(request, pageRequest, ct).ConfigureAwait(false);
