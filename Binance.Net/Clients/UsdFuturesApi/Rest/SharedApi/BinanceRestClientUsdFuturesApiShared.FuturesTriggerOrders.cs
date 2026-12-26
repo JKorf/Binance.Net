@@ -31,7 +31,7 @@ namespace Binance.Net.Clients.UsdFuturesApi
             if (validationError != null)
                 return HttpResult.Fail<SharedId>(Exchange, validationError);
 
-            var (type, side) = GetTriggerOrderParameters(request.PriceDirection, request.OrderPrice, request.OrderDirection);
+            var (type, side) = GetTriggerOrderParameters(request.PriceDirection, request.OrderPrice, request.OrderDirection, request.PositionSide);
 
             var result = await _api.Trading.PlaceConditionalOrderAsync(
                 request.Symbol!.GetSymbol(FormatSymbol),
@@ -91,7 +91,7 @@ namespace Binance.Net.Clients.UsdFuturesApi
             if (!order.Success)
                 return HttpResult.Fail<SharedFuturesTriggerOrder>(order);
 
-            var (orderType, orderDirection) = ParseTriggerDirections(order.Data.Type, order.Data.Side);
+            var (orderType, orderDirection) = ParseTriggerDirections(order.Data.Type, order.Data.Side, order.Data.PositionSide, order.Data.ReduceOnly || order.Data.ClosePosition);
             // Return
             return HttpResult.Ok(order, new SharedFuturesTriggerOrder(
                 ExchangeSymbolCache.ParseSymbol(_topicId, _api.EnvironmentName, null, order.Data.Symbol),
@@ -170,56 +170,58 @@ namespace Binance.Net.Clients.UsdFuturesApi
 
         #endregion
 
-        private (ConditionalOrderType, OrderSide) GetTriggerOrderParameters(SharedTriggerPriceDirection orderType, decimal? orderPrice, SharedTriggerOrderDirection direction)
+        private (ConditionalOrderType, OrderSide) GetTriggerOrderParameters(SharedTriggerPriceDirection orderType, decimal? orderPrice, SharedTriggerOrderDirection direction, SharedPositionSide positionSide)
         {
+            // Entering a long and exiting a short are buy orders
+            var side = (direction == SharedTriggerOrderDirection.Enter) == (positionSide == SharedPositionSide.Long) ? OrderSide.Buy : OrderSide.Sell;
+
             if (orderType == SharedTriggerPriceDirection.PriceBelow)
             {
-                if (direction == SharedTriggerOrderDirection.Enter)
-                    // PriceBelow + Enter = TakeProfit Buy order
-                    return (orderPrice == null ? ConditionalOrderType.TakeProfitMarket : ConditionalOrderType.TakeProfit, OrderSide.Buy);
+                if (side == OrderSide.Buy)
+                    // PriceBelow + Buy = TakeProfit order
+                    return (orderPrice == null ? ConditionalOrderType.TakeProfitMarket : ConditionalOrderType.TakeProfit, side);
                 else
-                    // PriceBelow + Exit = StopLoss Sell order
-                    return (orderPrice == null ? ConditionalOrderType.StopMarket : ConditionalOrderType.Stop, OrderSide.Sell);
+                    // PriceBelow + Sell = StopLoss order
+                    return (orderPrice == null ? ConditionalOrderType.StopMarket : ConditionalOrderType.Stop, side);
             }
 
-            if (direction == SharedTriggerOrderDirection.Enter)
-                // PriceAbove + Enter = StopLoss Buy order
-                return (orderPrice == null ? ConditionalOrderType.StopMarket : ConditionalOrderType.Stop, OrderSide.Buy);
+            if (side == OrderSide.Buy)
+                // PriceAbove + Buy = StopLoss order
+                return (orderPrice == null ? ConditionalOrderType.StopMarket : ConditionalOrderType.Stop, side);
             else
-                // PriceAbove + Exit = TakeProfit Sell order
-                return (orderPrice == null ? ConditionalOrderType.TakeProfitMarket : ConditionalOrderType.TakeProfit, OrderSide.Sell);
+                // PriceAbove + Sell = TakeProfit order
+                return (orderPrice == null ? ConditionalOrderType.TakeProfitMarket : ConditionalOrderType.TakeProfit, side);
         }
 
-        private (SharedOrderType, SharedTriggerOrderDirection) ParseTriggerDirections(FuturesOrderType orderType, OrderSide side)
+        private (SharedOrderType, SharedTriggerOrderDirection) ParseTriggerDirections(FuturesOrderType orderType, OrderSide side, PositionSide positionSide, bool closesPosition)
         {
+            // One way orders have no position side, so assume a long
+            var isEnter = !closesPosition && side == (positionSide == PositionSide.Short ? OrderSide.Sell : OrderSide.Buy);
+
             if (orderType == FuturesOrderType.TakeProfit || orderType == FuturesOrderType.TakeProfitMarket)
             {
-                if (side == OrderSide.Buy)
+                if (isEnter)
                 {
-                    // TakeProfit + Buy = PriceBelow Enter
                     return (
                         orderType == FuturesOrderType.TakeProfitMarket ? SharedOrderType.Market : SharedOrderType.Limit,
                         SharedTriggerOrderDirection.Enter);
                 }
                 else
                 {
-                    // TakeProfit + Sell = PriceAbove Exit
                     return (
                         orderType == FuturesOrderType.TakeProfitMarket ? SharedOrderType.Market : SharedOrderType.Limit,
                         SharedTriggerOrderDirection.Exit);
                 }
             }
 
-            if (side == OrderSide.Buy)
+            if (isEnter)
             {
-                // StopLoss + Buy = PriceAbove Enter
                 return (
                     orderType == FuturesOrderType.StopMarket ? SharedOrderType.Market : SharedOrderType.Limit,
                     SharedTriggerOrderDirection.Enter);
             }
             else
             {
-                // StopLoss + Sell = PriceBelow Exit
                 return (
                     orderType == FuturesOrderType.StopMarket ? SharedOrderType.Market : SharedOrderType.Limit,
                     SharedTriggerOrderDirection.Exit);
