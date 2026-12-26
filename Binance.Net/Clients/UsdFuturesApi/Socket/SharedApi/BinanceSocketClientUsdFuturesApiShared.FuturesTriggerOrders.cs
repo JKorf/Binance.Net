@@ -20,7 +20,7 @@ namespace Binance.Net.Clients.UsdFuturesApi
                 onAlgoOrderUpdate: update =>
                 {
                     var order = update.Data.Order;
-                    var (orderType, orderDirection) = ParseTriggerDirections(order.Type, order.Side);
+                    var (orderType, orderDirection) = ParseTriggerDirections(order.Type, order.Side, order.PositionSide, order.ReduceOnly || order.ClosePosition);
                     handler(update.ToType(new[] {
                         new SharedFuturesTriggerOrder(
                             ExchangeSymbolCache.ParseSymbol(_topicId, _api.EnvironmentName, null, order.Symbol), order.Symbol,
@@ -75,36 +75,35 @@ namespace Binance.Net.Clients.UsdFuturesApi
             return SharedTriggerOrderStatus.Unknown;
         }
 
-        private (SharedOrderType, SharedTriggerOrderDirection) ParseTriggerDirections(FuturesOrderType orderType, OrderSide side)
+        private (SharedOrderType, SharedTriggerOrderDirection) ParseTriggerDirections(FuturesOrderType orderType, OrderSide side, PositionSide positionSide, bool closesPosition)
         {
+            // One way orders have no position side, so assume a long
+            var isEnter = !closesPosition && side == (positionSide == PositionSide.Short ? OrderSide.Sell : OrderSide.Buy);
+
             if (orderType == FuturesOrderType.TakeProfit || orderType == FuturesOrderType.TakeProfitMarket)
             {
-                if (side == OrderSide.Buy)
+                if (isEnter)
                 {
-                    // TakeProfit + Buy = PriceBelow Enter
                     return (
                         orderType == FuturesOrderType.TakeProfitMarket ? SharedOrderType.Market : SharedOrderType.Limit,
                         SharedTriggerOrderDirection.Enter);
                 }
                 else
                 {
-                    // TakeProfit + Sell = PriceAbove Exit
                     return (
                         orderType == FuturesOrderType.TakeProfitMarket ? SharedOrderType.Market : SharedOrderType.Limit,
                         SharedTriggerOrderDirection.Exit);
                 }
             }
 
-            if (side == OrderSide.Buy)
+            if (isEnter)
             {
-                // StopLoss + Buy = PriceAbove Enter
                 return (
                     orderType == FuturesOrderType.StopMarket || orderType == FuturesOrderType.TrailingStopMarket ? SharedOrderType.Market : SharedOrderType.Limit,
                     SharedTriggerOrderDirection.Enter);
             }
             else
             {
-                // StopLoss + Sell = PriceBelow Exit
                 return (
                     orderType == FuturesOrderType.StopMarket || orderType == FuturesOrderType.TrailingStopMarket ? SharedOrderType.Market : SharedOrderType.Limit,
                     SharedTriggerOrderDirection.Exit);
