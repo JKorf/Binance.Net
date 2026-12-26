@@ -20,13 +20,12 @@ namespace Binance.Net.Clients.UsdFuturesApi
                 onAlgoOrderUpdate: update =>
                 {
                     var order = update.Data.Order;
-                    var (orderType, orderDirection) = ParseTriggerDirections(order.Type, order.Side, order.PositionSide, order.ReduceOnly || order.ClosePosition);
                     handler(update.ToType(new[] {
                         new SharedFuturesTriggerOrder(
                             ExchangeSymbolCache.ParseSymbol(_topicId, _api.EnvironmentName, null, order.Symbol), order.Symbol,
                             order.Id.ToString(),
-                            orderType,
-                            orderDirection,
+                            ParseOrderType(order.Type),
+                            ParseTriggerDirection(order.Side, order.PositionSide, order.ReduceOnly || order.ClosePosition),
                             ParseTriggerStatus(order.Status, order.Quantity, order.QuantityFilled),
                             order.TriggerPrice ?? 0,
                             order.PositionSide == PositionSide.Both ? null : order.PositionSide == PositionSide.Long ? SharedPositionSide.Long : SharedPositionSide.Short,
@@ -75,39 +74,16 @@ namespace Binance.Net.Clients.UsdFuturesApi
             return SharedTriggerOrderStatus.Unknown;
         }
 
-        private (SharedOrderType, SharedTriggerOrderDirection) ParseTriggerDirections(FuturesOrderType orderType, OrderSide side, PositionSide positionSide, bool closesPosition)
+        private SharedTriggerOrderDirection ParseTriggerDirection(OrderSide side, PositionSide positionSide, bool closesPosition)
         {
+            if (closesPosition)
+                return SharedTriggerOrderDirection.Exit;
+
+            if (positionSide == PositionSide.Short)
+                return side == OrderSide.Sell ? SharedTriggerOrderDirection.Enter : SharedTriggerOrderDirection.Exit;
+
             // One way orders have no position side, so assume a long
-            var isEnter = !closesPosition && side == (positionSide == PositionSide.Short ? OrderSide.Sell : OrderSide.Buy);
-
-            if (orderType == FuturesOrderType.TakeProfit || orderType == FuturesOrderType.TakeProfitMarket)
-            {
-                if (isEnter)
-                {
-                    return (
-                        orderType == FuturesOrderType.TakeProfitMarket ? SharedOrderType.Market : SharedOrderType.Limit,
-                        SharedTriggerOrderDirection.Enter);
-                }
-                else
-                {
-                    return (
-                        orderType == FuturesOrderType.TakeProfitMarket ? SharedOrderType.Market : SharedOrderType.Limit,
-                        SharedTriggerOrderDirection.Exit);
-                }
-            }
-
-            if (isEnter)
-            {
-                return (
-                    orderType == FuturesOrderType.StopMarket || orderType == FuturesOrderType.TrailingStopMarket ? SharedOrderType.Market : SharedOrderType.Limit,
-                    SharedTriggerOrderDirection.Enter);
-            }
-            else
-            {
-                return (
-                    orderType == FuturesOrderType.StopMarket || orderType == FuturesOrderType.TrailingStopMarket ? SharedOrderType.Market : SharedOrderType.Limit,
-                    SharedTriggerOrderDirection.Exit);
-            }
+            return side == OrderSide.Buy ? SharedTriggerOrderDirection.Enter : SharedTriggerOrderDirection.Exit;
         }
     }
 }
