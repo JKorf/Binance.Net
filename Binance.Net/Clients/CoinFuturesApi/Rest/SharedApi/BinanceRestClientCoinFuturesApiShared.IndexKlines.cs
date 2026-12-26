@@ -34,12 +34,12 @@ namespace Binance.Net.Clients.CoinFuturesApi
             var limit = request.Limit ?? 1000;
             var pageParams = Pagination.GetPaginationParameters(direction, limit, request.StartTime, request.EndTime ?? DateTime.UtcNow, pageRequest, false);
 
-            var result = await _api.ExchangeData.GetMarkPriceKlinesAsync(
-                symbol,
+            var result = await _api.ExchangeData.GetIndexPriceKlinesAsync(
+                symbol.Split('_')[0],
                 interval,
-                limit,
                 pageParams.StartTime,
                 pageParams.EndTime,
+                limit,
                 ct: ct
                 ).ConfigureAwait(false);
             if (!result.Success)
