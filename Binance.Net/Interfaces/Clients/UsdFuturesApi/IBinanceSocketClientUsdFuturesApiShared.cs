@@ -34,6 +34,8 @@ namespace Binance.Net.Interfaces.Clients.UsdFuturesApi
         ISubscribeBalancesSocket,
         ISubscribePositionsSocket,
         ISubscribeFuturesOrdersSocket,
+        ISubscribeFuturesTriggerOrdersSocket,
+        ISubscribeLeverageSocket,
         IPlaceFuturesOrderSocket,
         ICancelFuturesOrderSocket,
         ISubscribeIncrementalOrderBookSocket
