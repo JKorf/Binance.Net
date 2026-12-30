@@ -63,6 +63,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
             Action<DataEvent<BinanceStreamEvent>>? onListenKeyExpired = null,
             Action<DataEvent<BinanceStrategyUpdate>>? onStrategyUpdate = null,
             Action<DataEvent<BinanceGridUpdate>>? onGridUpdate = null,
+            Action<DataEvent<BinanceAlgoOrderUpdate>>? onAlgoOrderUpdate = null,
             CancellationToken ct = default)
             => await SubscribeToUserDataUpdatesAsync(
                 null,
@@ -73,6 +74,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
                 onListenKeyExpired,
                 onStrategyUpdate, 
                 onGridUpdate, 
+                onAlgoOrderUpdate,
                 ct).ConfigureAwait(false);
 
         /// <inheritdoc />
@@ -85,6 +87,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
             Action<DataEvent<BinanceStreamEvent>>? onListenKeyExpired = null,
             Action<DataEvent<BinanceStrategyUpdate>>? onStrategyUpdate = null,
             Action<DataEvent<BinanceGridUpdate>>? onGridUpdate = null,
+            Action<DataEvent<BinanceAlgoOrderUpdate>>? onAlgoOrderUpdate = null,
             CancellationToken ct = default)
         {
             if (listenKey == null && !_client.Authenticated)
@@ -114,7 +117,8 @@ namespace Binance.Net.Clients.CoinFuturesApi
                 onAccountUpdate,
                 onListenKeyExpired,
                 onStrategyUpdate,
-                onGridUpdate)
+                onGridUpdate,
+                onAlgoOrderUpdate)
             {
                 TokenLease = lease
             };

@@ -149,6 +149,20 @@ namespace Binance.Net.UnitTests
         }
 
         [Test]
+        public async Task ValidateCoinFuturesSubscriptions()
+        {
+            var logger = new LoggerFactory();
+            logger.AddProvider(new TraceLoggerProvider());
+
+            var client = new BinanceSocketClient(Options.Create(new BinanceSocketOptions
+            {
+                ApiCredentials = new BinanceCredentials().WithHMAC("123", "456")
+            }), logger);
+            var tester = new SocketSubscriptionValidator<BinanceSocketClient>(client, "Subscriptions/CoinFutures", "https://dapi.binance.com", "data");
+            await tester.ValidateAsync<BinanceAlgoOrderUpdate>((client, handler) => client.CoinFuturesApi.Account.SubscribeToUserDataUpdatesAsync("123", onAlgoOrderUpdate: handler), "AlgoOrderUpdate", ignoreProperties: ["act"]);
+        }
+
+        [Test]
         public async Task ValidateUsdFuturesSubscriptions()
         {
             var logger = new LoggerFactory();

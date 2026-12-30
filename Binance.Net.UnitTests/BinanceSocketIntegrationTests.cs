@@ -57,7 +57,7 @@ namespace Binance.Net.UnitTests
             await RunAndCheckUpdate<IBinance24HPrice>((client, updateHandler) => client.UsdFuturesApi.ExchangeData.SubscribeToTickerUpdatesAsync("ETHUSDT", updateHandler, default), true, false);
 
             listenKey = await GetRestClient().CoinFuturesApi.Account.StartUserStreamAsync();
-            await RunAndCheckUpdate<IBinanceTick>((client, updateHandler) => client.CoinFuturesApi.Account.SubscribeToUserDataUpdatesAsync(listenKey.Data, default, default, default, default, default, default, default, default), false, true);
+            await RunAndCheckUpdate<IBinanceTick>((client, updateHandler) => client.CoinFuturesApi.Account.SubscribeToUserDataUpdatesAsync(listenKey.Data, default, default, default, default, default, default, default, default, default), false, true);
             await RunAndCheckUpdate<IBinance24HPrice>((client, updateHandler) => client.CoinFuturesApi.ExchangeData.SubscribeToTickerUpdatesAsync("ETHUSD_PERP", updateHandler, default), true, false);
         } 
     }
