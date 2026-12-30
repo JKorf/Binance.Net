@@ -214,14 +214,14 @@ namespace Binance.Net.Clients.UsdFuturesApi
             {
                 // StopLoss + Buy = PriceAbove Enter
                 return (
-                    orderType == FuturesOrderType.StopMarket ? SharedOrderType.Market : SharedOrderType.Limit,
+                    orderType == FuturesOrderType.StopMarket || orderType == FuturesOrderType.TrailingStopMarket ? SharedOrderType.Market : SharedOrderType.Limit,
                     SharedTriggerOrderDirection.Enter);
             }
             else
             {
                 // StopLoss + Sell = PriceBelow Exit
                 return (
-                    orderType == FuturesOrderType.StopMarket ? SharedOrderType.Market : SharedOrderType.Limit,
+                    orderType == FuturesOrderType.StopMarket || orderType == FuturesOrderType.TrailingStopMarket ? SharedOrderType.Market : SharedOrderType.Limit,
                     SharedTriggerOrderDirection.Exit);
             }
         }
