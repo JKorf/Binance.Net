@@ -23,9 +23,9 @@ namespace Binance.Net.Objects.Models.Spot.Staking
         [JsonPropertyName("exchangeRate")]
         public decimal ExchangeRate { get; set; }
         /// <summary>
-        /// ["<c>exchangeRate</c>"] Arrival time for redeeming
+        /// ["<c>arrivalTime</c>"] Arrival time for redeeming
         /// </summary>
-        [JsonPropertyName("exchangeRate")]
+        [JsonPropertyName("arrivalTime")]
         public DateTime? ArrivalTime { get; set; }
     }
 }

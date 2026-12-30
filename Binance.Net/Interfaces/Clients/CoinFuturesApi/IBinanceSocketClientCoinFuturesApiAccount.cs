@@ -55,6 +55,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// <param name="onListenKeyExpired">Responds when the listen key for the stream has expired. Initiate a new instance of the stream here</param>
         /// <param name="onStrategyUpdate">The event handler for whenever a strategy update is received</param>
         /// <param name="onGridUpdate">The event handler for whenever a grid update is received</param>
+        /// <param name="onAlgoOrderUpdate">The event handler for whenever a conditional order is changed</param>
         /// <param name="ct">Cancellation token for closing this subscription</param>
         /// <returns>A stream subscription. This stream subscription can be used to be notified when the socket is disconnected/reconnected</returns>
         Task<WebSocketResult<UpdateSubscription>> SubscribeToUserDataUpdatesAsync(
@@ -65,6 +66,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
             Action<DataEvent<BinanceStreamEvent>>? onListenKeyExpired = null,
             Action<DataEvent<BinanceStrategyUpdate>>? onStrategyUpdate = null,
             Action<DataEvent<BinanceGridUpdate>>? onGridUpdate = null,
+            Action<DataEvent<BinanceAlgoOrderUpdate>>? onAlgoOrderUpdate = null,
             CancellationToken ct = default);
 
         /// <summary>
@@ -84,6 +86,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
         /// <param name="onListenKeyExpired">Responds when the listen key for the stream has expired. Initiate a new instance of the stream here</param>
         /// <param name="onStrategyUpdate">The event handler for whenever a strategy update is received</param>
         /// <param name="onGridUpdate">The event handler for whenever a grid update is received</param>
+        /// <param name="onAlgoOrderUpdate">The event handler for whenever a conditional order is changed</param>
         /// <param name="ct">Cancellation token for closing this subscription</param>
         /// <returns>A stream subscription. This stream subscription can be used to be notified when the socket is disconnected/reconnected</returns>
         Task<WebSocketResult<UpdateSubscription>> SubscribeToUserDataUpdatesAsync(
@@ -95,6 +98,7 @@ namespace Binance.Net.Interfaces.Clients.CoinFuturesApi
             Action<DataEvent<BinanceStreamEvent>>? onListenKeyExpired = null,
             Action<DataEvent<BinanceStrategyUpdate>>? onStrategyUpdate = null,
             Action<DataEvent<BinanceGridUpdate>>? onGridUpdate = null,
+            Action<DataEvent<BinanceAlgoOrderUpdate>>? onAlgoOrderUpdate = null,
             CancellationToken ct = default);
     }
 }

@@ -5,11 +5,9 @@
 	"stream": "123",
 	"data": 
      {
-	  "e": "USER_LIABILITY_CHANGE",
-	  "E": 1701949801133,
-	  "a": "BTC",
-	  "t": "BORROW",
-	  "p": "0.00000100",
-	  "i": "0.00000000"
+	   "e": "marginLevelChange",
+	   "E": 1789055758837,
+	   "l": "1.2",
+	   "s": "MARGIN_CALL"
 	}
 }

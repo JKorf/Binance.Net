@@ -2,6 +2,7 @@
 using Binance.Net.Objects.Models;
 using System.Text.Json;
 using Binance.Net.Objects.Models.Spot.Socket;
+using Binance.Net.Objects.Models.Spot.Margin;
 using CryptoExchange.Net.Converters.SystemTextJson.MessageHandlers;
 
 namespace Binance.Net.Clients.MessageHandlers
@@ -18,8 +19,8 @@ namespace Binance.Net.Clients.MessageHandlers
             "eventStreamTerminated",
             "externalLockUpdate",
             "serverShutdown",
-            "MARGIN_LEVEL_STATUS_CHANGE",
-            "USER_LIABILITY_CHANGE"
+            "marginLevelChange",
+            "liabilityChange"
         };
 
         public override JsonSerializerOptions Options { get; } = SerializerOptions.WithConverters(BinanceExchange._serializerContext);
@@ -33,6 +34,8 @@ namespace Binance.Net.Clients.MessageHandlers
             AddTopicMapping<BinanceCombinedStream<BinanceStreamOrderList>>(x => x.Stream);
             AddTopicMapping<BinanceCombinedStream<BinanceStreamEvent>>(x => x.Stream);
             AddTopicMapping<BinanceCombinedStream<BinanceStreamBalanceLockUpdate>>(x => x.Stream);
+            AddTopicMapping<BinanceCombinedStream<BinanceMarginCallUpdate>>(x => x.Stream);
+            AddTopicMapping<BinanceCombinedStream<BinanceLiabilityUpdate>>(x => x.Stream);
             AddTopicMapping<BinanceWebsocketApiWrapper>(x => x.SubscriptionId.ToString());
         }
 

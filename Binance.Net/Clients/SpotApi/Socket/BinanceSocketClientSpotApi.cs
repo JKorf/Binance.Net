@@ -27,7 +27,7 @@ namespace Binance.Net.Clients.SpotApi
     internal partial class BinanceSocketClientSpotApi : SocketApiClient<BinanceEnvironment, BinanceAuthenticationProvider, BinanceCredentials>, IBinanceSocketClientSpotApi
     {
         #region fields
-        private readonly BinanceSocketClientSpotSharedApi _sharedApi;
+        private readonly Lazy<BinanceSocketClientSpotSharedApi> _sharedApi;
 
         /// <inheritdoc />
         public new BinanceSocketOptions ClientOptions => (BinanceSocketOptions)base.ClientOptions;
@@ -40,8 +40,7 @@ namespace Binance.Net.Clients.SpotApi
         protected override ErrorMapping ErrorMapping => BinanceErrors.SpotErrors;
         private readonly ILoggerFactory? _loggerFactory;
         private BinanceRestClient? _tokenClient;
-        internal TokenManager RiskDataTokenManager { get; }
-        internal TokenManager MarginTokenManager { get; }
+        internal TokenManager MarginUserDataStreamTokenManager { get; }
         private BinanceRestClient TokenClient
         {
             get
@@ -76,7 +75,7 @@ namespace Binance.Net.Clients.SpotApi
             base(loggerFactory, BinanceExchange.Metadata.Id,options.Environment.SpotSocketStreamAddress, options, options.SpotOptions)
         {
             _loggerFactory = loggerFactory;
-            _sharedApi = new BinanceSocketClientSpotSharedApi(this);
+            _sharedApi = new(() => new BinanceSocketClientSpotSharedApi(this));
 
             Account = new BinanceSocketClientSpotApiAccount(_logger, this);
             ExchangeData = new BinanceSocketClientSpotApiExchangeData(_logger, this);
@@ -93,27 +92,19 @@ namespace Binance.Net.Clients.SpotApi
 
             AddSystemSubscription(new BinanceShutdownSubscription(_logger));
 
-            RiskDataTokenManager = new TokenManager(
+            MarginUserDataStreamTokenManager = new TokenManager(
                 BinanceExchange.Metadata.Id,
                 loggerFactory,
                 TimeSpan.FromMinutes(30),
                 TimeSpan.FromMinutes(60),
-                startToken: StartRiskDataListenKeyAsync,
-                keepAliveToken: KeepAliveRiskDataListenKeyAsync,
-                stopToken: StopRiskDataListenKeyAsync);
-
-            MarginTokenManager = new TokenManager(
-                BinanceExchange.Metadata.Id,
-                loggerFactory,
-                TimeSpan.FromHours(12),
-                TimeSpan.FromHours(24),
                 startToken: StartMarginListenKeyAsync,
-                keepAliveToken: KeepAliveMarginListenKeyAsync);
+                keepAliveToken: KeepAliveMarginListenKeyAsync,
+                stopToken: StopMarginListenKeyAsync);
         }
         #endregion
 
-        public IBinanceSocketClientSpotApiShared SharedClient => _sharedApi;
-        public IBinanceSocketClientSpotSharedApi SharedApi => _sharedApi;
+        public IBinanceSocketClientSpotApiShared SharedClient => _sharedApi.Value;
+        public IBinanceSocketClientSpotSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)
@@ -256,11 +247,6 @@ namespace Binance.Net.Clients.SpotApi
 
         public override ISocketMessageHandler CreateMessageConverter(WebSocketMessageType messageType) => new BinanceSocketSpotMessageHandler();
 
-        internal BinanceMarginUserDataSubscription[] GetMarginUserDataSubscriptions()
-        {
-            return _socketConnections.Values.SelectMany(x => x.Subscriptions.OfType<BinanceMarginUserDataSubscription>()).ToArray();
-        }
-
         protected override async Task<CallResult> RevitalizeRequestAsync(Subscription subscription)
         {
             if (subscription.TokenLease == null)
@@ -272,56 +258,34 @@ namespace Binance.Net.Clients.SpotApi
                     subscription.TokenLease.Token.Scope.TokenType,
                     ApiCredentials!.Credential!.Key);
 
-
-            if (subscription.TokenLease.Token.Scope.TokenType == "RiskData")
-                return await RiskDataTokenManager.AcquireAndReplaceAsync(subscription, scope).ConfigureAwait(false);
-
-            return await MarginTokenManager.AcquireAndReplaceAsync(subscription, scope).ConfigureAwait(false);
+            return await MarginUserDataStreamTokenManager.AcquireAndReplaceAsync(subscription, scope).ConfigureAwait(false);
         }
 
-        private async Task<CallResult<string>> StartRiskDataListenKeyAsync(TokenScope tokenScope, CancellationToken ct)
+        private async Task<CallResult<string>> StartMarginListenKeyAsync(TokenScope tokenScope, CancellationToken ct)
         {
-            var result = await TokenClient.SpotApi.Account.StartRiskDataUserStreamAsync(ct).ConfigureAwait(false);
+            var result = await TokenClient.SpotApi.Account.StartMarginUserDataStreamAsync(ct).ConfigureAwait(false);
             if (!result.Success)
                 return CallResult.Fail<string>(result.Error);
 
             return CallResult.Ok(result.Data);
         }
 
-        private async Task<CallResult> KeepAliveRiskDataListenKeyAsync(TokenInfo token, CancellationToken ct)
-        {
-            var result = await TokenClient.SpotApi.Account.KeepAliveRiskDataUserStreamAsync(token.Token, ct).ConfigureAwait(false);
-            if (!result.Success)
-                return CallResult.Fail<string>(result.Error);
-
-            return CallResult.Ok();
-        }
-
-        private async Task<CallResult> StopRiskDataListenKeyAsync(TokenInfo token, CancellationToken ct)
-        {
-            var result = await TokenClient.SpotApi.Account.StopRiskDataUserStreamAsync(token.Token, ct).ConfigureAwait(false);
-            if (!result.Success)
-                return CallResult.Fail<string>(result.Error);
-
-            return CallResult.Ok();
-        }
-
-        private async Task<CallResult<string>> StartMarginListenKeyAsync(TokenScope tokenScope, CancellationToken ct)
-        {
-            var result = await TokenClient.SpotApi.Account.GetMarginUserListenTokenAsync(ct: ct).ConfigureAwait(false);
-            if (!result.Success)
-                return CallResult.Fail<string>(result.Error);
-
-            return CallResult.Ok(result.Data.Token);
-        }
-
         private async Task<CallResult> KeepAliveMarginListenKeyAsync(TokenInfo token, CancellationToken ct)
         {
-            var result = await TokenClient.SpotApi.Account.GetMarginUserListenTokenAsync(ct: ct).ConfigureAwait(false);
+            var result = await TokenClient.SpotApi.Account.KeepAliveMarginUserDataStreamAsync(ct).ConfigureAwait(false);
             if (!result.Success)
-                return CallResult.Fail<string>(result.Error);
+                return CallResult.Fail(result.Error!);
 
-            return await Account.UpdateMarginUserDataTokenAsync(result.Data.Token, ct).ConfigureAwait(false);
+            return CallResult.Ok();
+        }
+
+        private async Task<CallResult> StopMarginListenKeyAsync(TokenInfo token, CancellationToken ct)
+        {
+            var result = await TokenClient.SpotApi.Account.StopMarginUserDataStreamAsync(ct).ConfigureAwait(false);
+            if (!result.Success)
+                return CallResult.Fail(result.Error!);
+
+            return CallResult.Ok();
         }
     }
 }

@@ -18,7 +18,7 @@ namespace Binance.Net.Clients.SpotApi
         #region fields 
         private static readonly RequestDefinitionCache _definitions = new RequestDefinitionCache();
 
-        private readonly BinanceRestClientSpotSharedApi _sharedApi;
+        private readonly Lazy<BinanceRestClientSpotSharedApi> _sharedApi;
 
         /// <inheritdoc />
         public new BinanceRestApiOptions ApiOptions => (BinanceRestApiOptions)base.ApiOptions;
@@ -56,7 +56,7 @@ namespace Binance.Net.Clients.SpotApi
             Trading = new BinanceRestClientSpotApiTrading(_logger, this);
             Agent = new BinanceRestClientSpotApiAgent(this);
 
-            _sharedApi = new BinanceRestClientSpotSharedApi(this);
+            _sharedApi = new(() => new BinanceRestClientSpotSharedApi(this));
 
             RequestBodyEmptyContent = "";
             RequestBodyFormat = RequestBodyFormat.FormData;
@@ -196,7 +196,7 @@ namespace Binance.Net.Clients.SpotApi
         protected override Task<HttpResult<DateTime>> GetServerTimestampAsync()
             => ExchangeData.GetServerTimeAsync();
 
-        public IBinanceRestClientSpotApiShared SharedClient => _sharedApi;
-        public IBinanceRestClientSpotSharedApi SharedApi => _sharedApi;
+        public IBinanceRestClientSpotApiShared SharedClient => _sharedApi.Value;
+        public IBinanceRestClientSpotSharedApi SharedApi => _sharedApi.Value;
     }
 }

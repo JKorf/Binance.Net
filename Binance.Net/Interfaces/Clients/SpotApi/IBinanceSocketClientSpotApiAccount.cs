@@ -53,14 +53,18 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
                                                                              CancellationToken ct = default);
 
         /// <summary>
-        /// Subscribes to the cross margin account update stream, listen key is internally managed and automatically renewed
-        /// <para><a href="https://developers.binance.com/en/docs/products/margin-trading/listen-token-data-stream#websocket-api-method--userdatastreamsubscribelistentoken" /></para>
+        /// Subscribes to the margin user data stream (v2), which carries the cross and isolated margin order, account position
+        /// and balance updates, and for cross margin the margin level and liability changes. The listen key is internally
+        /// managed and kept alive.
+        /// <para><a href="https://developers.binance.com/docs/margin_trading/risk-data-stream" /></para>
         /// </summary>
         /// <param name="onOrderUpdateMessage">The event handler for whenever an order status update is received</param>
         /// <param name="onOcoOrderUpdateMessage">The event handler for whenever an OCO order status update is received</param>
         /// <param name="onAccountPositionMessage">The event handler for whenever an account position update is received</param>
         /// <param name="onAccountBalanceUpdate">The event handler for whenever a deposit or withdrawal has been processed and the account balance has changed</param>
-        /// <param name="onUserDataStreamTerminated">The event handler for when the User Data Stream is stopped</param>
+        /// <param name="onUserDataStreamTerminated">The event handler for when the User Data Stream is stopped or its listen key expired</param>
+        /// <param name="onMarginLevelChange">The event handler for whenever the margin level changes. Cross margin only</param>
+        /// <param name="onLiabilityChange">The event handler for whenever a liability changes (borrow, repay, interest, debt change). Cross margin only</param>
         /// <param name="ct">Cancellation token for closing this subscription</param>
         /// <returns>A stream subscription. This stream subscription can be used to be notified when the socket is disconnected/reconnected</returns>
         Task<WebSocketResult<UpdateSubscription>> SubscribeToMarginUserDataUpdatesAsync(
@@ -69,62 +73,35 @@ namespace Binance.Net.Interfaces.Clients.SpotApi
             Action<DataEvent<BinanceStreamPositionsUpdate>>? onAccountPositionMessage = null,
             Action<DataEvent<BinanceStreamBalanceUpdate>>? onAccountBalanceUpdate = null,
             Action<DataEvent<BinanceStreamEvent>>? onUserDataStreamTerminated = null,
+            Action<DataEvent<BinanceMarginCallUpdate>>? onMarginLevelChange = null,
+            Action<DataEvent<BinanceLiabilityUpdate>>? onLiabilityChange = null,
             CancellationToken ct = default);
 
         /// <summary>
-        /// Subscribes to the cross margin account update stream using a listen token
-        /// <para><a href="https://developers.binance.com/en/docs/products/margin-trading/listen-token-data-stream#websocket-api-method--userdatastreamsubscribelistentoken" /></para>
+        /// Subscribes to the margin user data stream (v2) using a listen key. The caller keeps the listen key alive with
+        /// <see cref="IBinanceRestClientSpotApiAccount.KeepAliveMarginUserDataStreamAsync(CancellationToken)">KeepAliveMarginUserDataStreamAsync</see>
+        /// and closes it with <see cref="IBinanceRestClientSpotApiAccount.StopMarginUserDataStreamAsync(CancellationToken)">StopMarginUserDataStreamAsync</see>.
+        /// <para><a href="https://developers.binance.com/docs/margin_trading/risk-data-stream" /></para>
         /// </summary>
-        /// <param name="listenToken">The listen token obtained from <see cref="IBinanceRestClientSpotApiAccount.GetMarginUserListenTokenAsync(string?, TimeSpan?, CancellationToken)">GetMarginUserListenTokenAsync</see></param>
+        /// <param name="listenKey">The listen key obtained from <see cref="IBinanceRestClientSpotApiAccount.StartMarginUserDataStreamAsync(CancellationToken)">StartMarginUserDataStreamAsync</see></param>
         /// <param name="onOrderUpdateMessage">The event handler for whenever an order status update is received</param>
         /// <param name="onOcoOrderUpdateMessage">The event handler for whenever an OCO order status update is received</param>
         /// <param name="onAccountPositionMessage">The event handler for whenever an account position update is received</param>
         /// <param name="onAccountBalanceUpdate">The event handler for whenever a deposit or withdrawal has been processed and the account balance has changed</param>
-        /// <param name="onUserDataStreamTerminated">The event handler for when the User Data Stream is stopped</param>
+        /// <param name="onUserDataStreamTerminated">The event handler for when the User Data Stream is stopped or its listen key expired</param>
+        /// <param name="onMarginLevelChange">The event handler for whenever the margin level changes. Cross margin only</param>
+        /// <param name="onLiabilityChange">The event handler for whenever a liability changes (borrow, repay, interest, debt change). Cross margin only</param>
         /// <param name="ct">Cancellation token for closing this subscription</param>
         /// <returns>A stream subscription. This stream subscription can be used to be notified when the socket is disconnected/reconnected</returns>
         Task<WebSocketResult<UpdateSubscription>> SubscribeToMarginUserDataUpdatesAsync(
-            string listenToken,
-            Action<DataEvent<BinanceStreamOrderUpdate>>? onOrderUpdateMessage = null,
-            Action<DataEvent<BinanceStreamOrderList>>? onOcoOrderUpdateMessage = null,
-            Action<DataEvent<BinanceStreamPositionsUpdate>>? onAccountPositionMessage = null,
-            Action<DataEvent<BinanceStreamBalanceUpdate>>? onAccountBalanceUpdate = null,
-            Action<DataEvent<BinanceStreamEvent>>? onUserDataStreamTerminated = null,
-            CancellationToken ct = default);
-
-        /// <summary>
-        /// Subscribes to the risk data account update stream. Listen key is automatically retrieved and kept alive.
-        /// </summary>
-        /// <param name="onMarginCallUpdate">Event handler for margin call status updates</param>
-        /// <param name="onLiabilityUpdate">Event handler for liability updates</param>
-        /// <param name="ct">Cancellation token for closing this subscription</param>
-        /// <returns>A stream subscription. This stream subscription can be used to be notified when the socket is disconnected/reconnected</returns>
-        Task<WebSocketResult<UpdateSubscription>> SubscribeToUserRiskDataUpdatesAsync(
-            Action<DataEvent<BinanceMarginCallUpdate>>? onMarginCallUpdate = null,
-            Action<DataEvent<BinanceLiabilityUpdate>>? onLiabilityUpdate = null,
-            CancellationToken ct = default);
-
-        /// <summary>
-        /// Subscribes to the risk data account update stream. Before using this method, call <see cref="IBinanceRestClientSpotApiAccount.StartRiskDataUserStreamAsync(CancellationToken)">StartRiskDataUserStreamAsync</see> to start the stream and obtain a listen key.
-        /// </summary>
-        /// <param name="listenKey">Listen key retrieved by the <see cref="IBinanceRestClientSpotApiAccount.StartRiskDataUserStreamAsync(CancellationToken)">StartRiskDataUserStreamAsync</see> method</param>
-        /// <param name="onMarginCallUpdate">Event handler for margin call status updates</param>
-        /// <param name="onLiabilityUpdate">Event handler for liability updates</param>
-        /// <param name="ct">Cancellation token for closing this subscription</param>
-        /// <returns>A stream subscription. This stream subscription can be used to be notified when the socket is disconnected/reconnected</returns>
-        Task<WebSocketResult<UpdateSubscription>> SubscribeToUserRiskDataUpdatesAsync(
             string listenKey,
-            Action<DataEvent<BinanceMarginCallUpdate>>? onMarginCallUpdate = null,
-            Action<DataEvent<BinanceLiabilityUpdate>>? onLiabilityUpdate = null,
+            Action<DataEvent<BinanceStreamOrderUpdate>>? onOrderUpdateMessage = null,
+            Action<DataEvent<BinanceStreamOrderList>>? onOcoOrderUpdateMessage = null,
+            Action<DataEvent<BinanceStreamPositionsUpdate>>? onAccountPositionMessage = null,
+            Action<DataEvent<BinanceStreamBalanceUpdate>>? onAccountBalanceUpdate = null,
+            Action<DataEvent<BinanceStreamEvent>>? onUserDataStreamTerminated = null,
+            Action<DataEvent<BinanceMarginCallUpdate>>? onMarginLevelChange = null,
+            Action<DataEvent<BinanceLiabilityUpdate>>? onLiabilityChange = null,
             CancellationToken ct = default);
-
-        /// <summary>
-        /// Seamlessly renews the margin user data stream listen token on the existing connection without disconnecting. Call every ~12 hours before expiry.
-        /// <para><a href="https://developers.binance.com/en/docs/products/margin-trading/listen-token-data-stream#websocket-api-method--userdatastreamsubscribelistentoken" /></para>
-        /// </summary>
-        /// <param name="newListenToken">Listen token retrieved by the <see cref="IBinanceRestClientSpotApiAccount.GetMarginUserListenTokenAsync(string?, TimeSpan?, CancellationToken)">GetMarginUserListenTokenAsync</see> method</param>
-        /// <param name="ct">Cancellation token for closing this subscription</param>
-        /// <returns>A successful response</returns>
-        Task<CallResult> UpdateMarginUserDataTokenAsync(string newListenToken, CancellationToken ct = default);
     }
 }

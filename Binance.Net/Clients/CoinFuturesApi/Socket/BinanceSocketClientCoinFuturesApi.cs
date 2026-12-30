@@ -25,7 +25,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
     internal partial class BinanceSocketClientCoinFuturesApi : SocketApiClient<BinanceEnvironment, BinanceAuthenticationProvider, BinanceCredentials>, IBinanceSocketClientCoinFuturesApi
     {
         #region fields
-        private readonly BinanceSocketClientCoinFuturesSharedApi _sharedApi;
+        private readonly Lazy<BinanceSocketClientCoinFuturesSharedApi> _sharedApi;
         protected override ErrorMapping ErrorMapping => BinanceErrors.FuturesErrors;
         private readonly ILoggerFactory? _loggerFactory;
         private BinanceRestClient? _tokenClient;
@@ -72,7 +72,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
 
             _loggerFactory = loggerFactory;
 
-            _sharedApi = new BinanceSocketClientCoinFuturesSharedApi(this);
+            _sharedApi = new(() => new BinanceSocketClientCoinFuturesSharedApi(this));
 
             Account = new BinanceSocketClientCoinFuturesApiAccount(_logger, this);
             ExchangeData = new BinanceSocketClientCoinFuturesApiExchangeData(_logger, this);
@@ -97,8 +97,8 @@ namespace Binance.Net.Clients.CoinFuturesApi
 
         protected override IMessageSerializer CreateSerializer() => new SystemTextJsonMessageSerializer(SerializerOptions.WithConverters(BinanceExchange._serializerContext));
         public override ISocketMessageHandler CreateMessageConverter(WebSocketMessageType type) => new BinanceSocketCoinFuturesMessageHandler();
-        public IBinanceSocketClientCoinFuturesApiShared SharedClient => _sharedApi;
-        public IBinanceSocketClientCoinFuturesSharedApi SharedApi => _sharedApi;
+        public IBinanceSocketClientCoinFuturesApiShared SharedClient => _sharedApi.Value;
+        public IBinanceSocketClientCoinFuturesSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)

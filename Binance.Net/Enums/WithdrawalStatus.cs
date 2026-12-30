@@ -42,7 +42,12 @@ namespace Binance.Net.Enums
         /// ["<c>6</c>"] Withdrawal has been processed
         /// </summary>
         [Map("6")]
-        Completed
+        Completed,
+        /// <summary>
+        /// ["<c>7</c>"] Pending top-up
+        /// </summary>
+        [Map("7")]
+        PendingTopup
     }
 }
 

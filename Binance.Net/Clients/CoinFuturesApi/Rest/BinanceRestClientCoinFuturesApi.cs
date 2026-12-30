@@ -19,7 +19,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
     internal partial class BinanceRestClientCoinFuturesApi : RestApiClient<BinanceEnvironment, BinanceAuthenticationProvider, BinanceCredentials>, IBinanceRestClientCoinFuturesApi
     {
         #region fields 
-        private readonly BinanceRestClientCoinFuturesSharedApi _sharedApi;
+        private readonly Lazy<BinanceRestClientCoinFuturesSharedApi> _sharedApi;
 
         /// <inheritdoc />
         public new BinanceRestApiOptions ApiOptions => (BinanceRestApiOptions)base.ApiOptions;
@@ -54,7 +54,7 @@ namespace Binance.Net.Clients.CoinFuturesApi
             Trading = new BinanceRestClientCoinFuturesApiTrading(_logger, this);
             Agent = new BinanceRestClientCoinFuturesApiAgent(this);
 
-            _sharedApi = new BinanceRestClientCoinFuturesSharedApi(this);
+            _sharedApi = new(() => new BinanceRestClientCoinFuturesSharedApi(this));
 
             RequestBodyEmptyContent = "";
             RequestBodyFormat = RequestBodyFormat.FormData;
@@ -232,8 +232,8 @@ namespace Binance.Net.Clients.CoinFuturesApi
         protected override Task<HttpResult<DateTime>> GetServerTimestampAsync()
             => ExchangeData.GetServerTimeAsync();
 
-        public IBinanceRestClientCoinFuturesApiShared SharedClient => _sharedApi;
-        public IBinanceRestClientCoinFuturesSharedApi SharedApi => _sharedApi;
+        public IBinanceRestClientCoinFuturesApiShared SharedClient => _sharedApi.Value;
+        public IBinanceRestClientCoinFuturesSharedApi SharedApi => _sharedApi.Value;
 
     }
 }

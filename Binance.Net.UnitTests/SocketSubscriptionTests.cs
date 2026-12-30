@@ -144,8 +144,22 @@ namespace Binance.Net.UnitTests
             await tester.ValidateAsync<BinanceStreamPositionsUpdate>((client, handler) => client.SpotApi.Account.SubscribeToUserDataUpdatesAsync(onAccountPositionMessage: handler), "AccountPosition", nestedJsonProperty: "event");
             await tester.ValidateAsync<BinanceStreamBalanceUpdate>((client, handler) => client.SpotApi.Account.SubscribeToUserDataUpdatesAsync(onAccountBalanceUpdate: handler), "Balance", nestedJsonProperty: "event");
 
-            await tester.ValidateAsync<BinanceMarginCallUpdate>((client, handler) => client.SpotApi.Account.SubscribeToUserRiskDataUpdatesAsync("123", onMarginCallUpdate: handler), "MarginCall");
-            await tester.ValidateAsync<BinanceLiabilityUpdate>((client, handler) => client.SpotApi.Account.SubscribeToUserRiskDataUpdatesAsync("123", onLiabilityUpdate: handler), "Liability");
+            await tester.ValidateAsync<BinanceMarginCallUpdate>((client, handler) => client.SpotApi.Account.SubscribeToMarginUserDataUpdatesAsync("123", onMarginLevelChange: handler), "MarginLevelChange");
+            await tester.ValidateAsync<BinanceLiabilityUpdate>((client, handler) => client.SpotApi.Account.SubscribeToMarginUserDataUpdatesAsync("123", onLiabilityChange: handler), "LiabilityChange");
+        }
+
+        [Test]
+        public async Task ValidateCoinFuturesSubscriptions()
+        {
+            var logger = new LoggerFactory();
+            logger.AddProvider(new TraceLoggerProvider());
+
+            var client = new BinanceSocketClient(Options.Create(new BinanceSocketOptions
+            {
+                ApiCredentials = new BinanceCredentials().WithHMAC("123", "456")
+            }), logger);
+            var tester = new SocketSubscriptionValidator<BinanceSocketClient>(client, "Subscriptions/CoinFutures", "https://dapi.binance.com", "data");
+            await tester.ValidateAsync<BinanceAlgoOrderUpdate>((client, handler) => client.CoinFuturesApi.Account.SubscribeToUserDataUpdatesAsync("123", onAlgoOrderUpdate: handler), "AlgoOrderUpdate", ignoreProperties: ["act"]);
         }
 
         [Test]
