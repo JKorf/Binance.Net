@@ -14,7 +14,8 @@ namespace Binance.Net.Clients.MessageHandlers
             "ORDER_TRADE_UPDATE",
             "listenKeyExpired",
             "STRATEGY_UPDATE",
-            "GRID_UPDATE"
+            "GRID_UPDATE",
+            "ALGO_UPDATE"
         };
 
         public override JsonSerializerOptions Options { get; } = SerializerOptions.WithConverters(BinanceExchange._serializerContext);

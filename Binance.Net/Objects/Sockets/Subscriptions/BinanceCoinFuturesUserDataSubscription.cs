@@ -23,6 +23,7 @@ namespace Binance.Net.Objects.Sockets
         private readonly Action<DataEvent<BinanceStreamEvent>>? _listenkeyHandler;
         private readonly Action<DataEvent<BinanceStrategyUpdate>>? _strategyHandler;
         private readonly Action<DataEvent<BinanceGridUpdate>>? _gridHandler;
+        private readonly Action<DataEvent<BinanceAlgoOrderUpdate>>? _algoOrderHandler;
 
         /// <summary>
         /// ctor
@@ -37,7 +38,8 @@ namespace Binance.Net.Objects.Sockets
             Action<DataEvent<BinanceFuturesStreamAccountUpdate>>? accountHandler,
             Action<DataEvent<BinanceStreamEvent>>? listenkeyHandler,
             Action<DataEvent<BinanceStrategyUpdate>>? strategyHandler,
-            Action<DataEvent<BinanceGridUpdate>>? gridHandler) : base(logger, false)
+            Action<DataEvent<BinanceGridUpdate>>? gridHandler,
+            Action<DataEvent<BinanceAlgoOrderUpdate>>? algoOrderHandler) : base(logger, false)
         {
             _client = client;
             _orderHandler = orderHandler;
@@ -47,6 +49,7 @@ namespace Binance.Net.Objects.Sockets
             _listenkeyHandler = listenkeyHandler;
             _strategyHandler = strategyHandler;
             _gridHandler = gridHandler;
+            _algoOrderHandler = algoOrderHandler;
 
             _lk = listenKey;
 
@@ -57,7 +60,8 @@ namespace Binance.Net.Objects.Sockets
                 MessageRoute.CreateForEvent<BinanceCombinedStream<BinanceFuturesStreamOrderUpdate>>("ORDER_TRADE_UPDATE", DoHandleMessage),
                 MessageRoute.CreateForEvent<BinanceCombinedStream<BinanceStreamEvent>>("listenKeyExpired", DoHandleMessage),
                 MessageRoute.CreateForEvent<BinanceCombinedStream<BinanceStrategyUpdate>>("STRATEGY_UPDATE", DoHandleMessage),
-                MessageRoute.CreateForEvent<BinanceCombinedStream<BinanceGridUpdate>>("GRID_UPDATE", DoHandleMessage)
+                MessageRoute.CreateForEvent<BinanceCombinedStream<BinanceGridUpdate>>("GRID_UPDATE", DoHandleMessage),
+                MessageRoute.CreateForEvent<BinanceCombinedStream<BinanceAlgoOrderUpdate>>("ALGO_UPDATE", DoHandleMessage)
                 ]);
         }
 
@@ -175,6 +179,20 @@ namespace Binance.Net.Objects.Sockets
                 new DataEvent<BinanceGridUpdate>(BinanceExchange.ExchangeName, message.Data, receiveTime, originalData)
                     .WithUpdateType(SocketUpdateType.Update)
                     .WithStreamId(message.Stream)
+                    .WithDataTimestamp(message.Data.EventTime, _client.GetTimeOffset())
+                );
+            return CallResult.Ok();
+        }
+
+        public CallResult DoHandleMessage(SocketConnection connection, DateTime receiveTime, string? originalData, BinanceCombinedStream<BinanceAlgoOrderUpdate> message)
+        {
+            _client.UpdateTimeOffset(message.Data.EventTime);
+
+            _algoOrderHandler?.Invoke(
+                new DataEvent<BinanceAlgoOrderUpdate>(BinanceExchange.ExchangeName, message.Data, receiveTime, originalData)
+                    .WithUpdateType(SocketUpdateType.Update)
+                    .WithStreamId(message.Stream)
+                    .WithSymbol(message.Data.Order.Symbol)
                     .WithDataTimestamp(message.Data.EventTime, _client.GetTimeOffset())
                 );
             return CallResult.Ok();
